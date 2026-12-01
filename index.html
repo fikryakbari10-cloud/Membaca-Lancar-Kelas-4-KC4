@@ -106,6 +106,23 @@
     <!-- Main Container -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 flex flex-col justify-between">
         
+        <!-- Banner Motivasi Harian & Penyemangat Interaktif -->
+        <div id="motivationBanner" class="mb-4 bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100 border-2 border-amber-300 rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span id="motivationEmoji" class="text-3xl sm:text-4xl animate-bounce shrink-0">🌟</span>
+                <div>
+                    <p id="motivationQuote" class="text-sm sm:text-base font-black text-slate-800 leading-snug">
+                        "Setiap kata yang kamu baca hari ini membuatmu selangkah lebih pintar!"
+                    </p>
+                    <p class="text-[11px] font-bold text-amber-700 mt-0.5">✨ Semangat Belajar Membaca Kelas 4!</p>
+                </div>
+            </div>
+            <button onclick="rotateMotivation(true)" class="btn-bounce bg-white hover:bg-amber-50 text-amber-800 border-2 border-amber-300 px-3 py-2 rounded-xl font-extrabold text-xs shrink-0 flex items-center gap-1.5 shadow-sm" title="Ganti Kata Penyemangat">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+                <span class="hidden sm:inline">Penyemangat</span>
+            </button>
+        </div>
+
         <!-- Tampilan Pilih Level (Home Screen) -->
         <section id="levelSelectionScreen" class="space-y-6 my-auto">
             <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-4 border-sky-100 text-center">
@@ -1358,33 +1375,44 @@
         let affixIndex = 0;
         let affixQuizAnswered = false;
 
+        // Kumpulan Kata-Kata Motivasi & Emotikon Penyemangat Siswa Kelas 4 SD
+        const motivationalQuotes = [
+            { emoji: "🌟", text: "Setiap kata yang kamu baca hari ini membuatmu selangkah lebih pintar!" },
+            { emoji: "🚀", text: "Pelan-pelan mengeja tidak apa-apa, yang penting terus mencoba dan tidak menyerah!" },
+            { emoji: "🦸‍♂️", text: "Membaca itu seperti kekuatan super! Makin sering berlatih, makin hebat dirimu!" },
+            { emoji: "🏆", text: "Kamu pasti bisa lancar membaca! Bapak/Ibu Guru bangga dengan usahamu hari ini!" },
+            { emoji: "🌈", text: "Buku adalah jendela dunia. Ayo buka halaman baru dan temukan hal seru!" },
+            { emoji: "💪", text: "Kesalahan saat belajar adalah tanda bahwa kamu sedang berproses menjadi juara!" },
+            { emoji: "🎯", text: "Fokus pada satu suku kata demi satu suku kata, lama-lama pasti lancar!" },
+            { emoji: "🌻", text: "Senyum dulu sebelum membaca! Hati yang gembira bikin belajar jadi mudah!" }
+        ];
+        let currentQuoteIdx = 0;
+
+        function rotateMotivation(speakQuote = false) {
+            currentQuoteIdx = (currentQuoteIdx + 1) % motivationalQuotes.length;
+            const item = motivationalQuotes[currentQuoteIdx];
+            const emojiEl = document.getElementById('motivationEmoji');
+            const quoteEl = document.getElementById('motivationQuote');
+            if (emojiEl && quoteEl) {
+                emojiEl.textContent = item.emoji;
+                quoteEl.textContent = `"${item.text}"`;
+            }
+            if (speakQuote) {
+                speakSingleWord(item.text);
+            }
+        }
+
         // Inisialisasi Tampilan Awal
         document.getElementById('starCount').textContent = stars;
         updateHomeLevelIndicators();
-
-        // Responsif otomatis saat layar HP diputar (Portrait <-> Landscape) atau window laptop diubah ukurannya
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                const writingScreen = document.getElementById('writingScreen');
-                if (writingScreen && !writingScreen.classList.contains('hidden') && writingStage === 'tebal') {
-                    initTracingCanvas();
-                }
-            }, 200);
-        });
+        rotateMotivation(false);
 
         // ==========================================
         // LOGIKA LATIHAN KATA BERIMBUHAN (me-, ber-, di-, ter-)
         // ==========================================
         function openAffixMode() {
-            window.speechSynthesis.cancel();
-            document.getElementById('levelSelectionScreen').classList.add('hidden');
-            document.getElementById('practiceScreen').classList.add('hidden');
-            document.getElementById('libraryScreen').classList.add('hidden');
-            document.getElementById('storyReaderScreen').classList.add('hidden');
-            document.getElementById('writingScreen').classList.add('hidden');
-            document.getElementById('completionScreen').classList.add('hidden');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            hideAllScreens();
 
             const affixScreen = document.getElementById('affixScreen');
             affixScreen.classList.remove('hidden');
@@ -1889,11 +1917,8 @@
         // LOGIKA PUSTAKA CERITA BERGAMBAR & CERPEN
         // ==========================================
         function openLibrary() {
-            window.speechSynthesis.cancel();
-            document.getElementById('levelSelectionScreen').classList.add('hidden');
-            document.getElementById('practiceScreen').classList.add('hidden');
-            document.getElementById('completionScreen').classList.add('hidden');
-            document.getElementById('storyReaderScreen').classList.add('hidden');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            hideAllScreens();
             
             const libScreen = document.getElementById('libraryScreen');
             libScreen.classList.remove('hidden');
@@ -2116,11 +2141,8 @@
                 totalReadingSeconds: 0
             };
             
-            // Sembunyikan menu, tampilkan layar latihan
-            document.getElementById('levelSelectionScreen').classList.add('hidden');
-            document.getElementById('libraryScreen').classList.add('hidden');
-            document.getElementById('storyReaderScreen').classList.add('hidden');
-            document.getElementById('completionScreen').classList.add('hidden');
+            // Sembunyikan semua layar lain, tampilkan layar latihan
+            hideAllScreens();
             document.getElementById('practiceScreen').classList.remove('hidden');
             document.getElementById('practiceScreen').classList.add('flex');
 
@@ -2255,10 +2277,18 @@
             feedbackEl.classList.remove('hidden');
 
             if (selectedIndex === correctIndex) {
-                // Jawaban Benar
+                // Jawaban Benar dengan variasi kalimat motivasi & emotikon
+                const praiseList = [
+                    "🎉🌟 Hebat sekali! Kamu membacanya dengan sangat teliti!",
+                    "🚀👏 Keren banget! Jawabanmu tepat, terus pertahankan semangatmu!",
+                    "🏆✨ Pintar! Kamu makin lancar membaca dan memahami isi cerita!",
+                    "🥳🌈 Luar biasa! Satu bintang lagi untuk anak hebat kelas 4!"
+                ];
+                const randomPraise = praiseList[Math.floor(Math.random() * praiseList.length)];
                 btnElement.className = 'text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-emerald-900 text-base flex items-center gap-3';
-                feedbackEl.textContent = '🎉 Hebat! Jawabanmu tepat sekali!';
+                feedbackEl.textContent = randomPraise;
                 feedbackEl.className = 'mt-3 font-extrabold text-sm text-emerald-600';
+                rotateMotivation(false);
                 
                 if (!quizAnswered) {
                     addStar(1);
@@ -2319,13 +2349,8 @@
         }
 
         function openWritingMode() {
-            window.speechSynthesis.cancel();
-            document.getElementById('levelSelectionScreen').classList.add('hidden');
-            document.getElementById('practiceScreen').classList.add('hidden');
-            document.getElementById('libraryScreen').classList.add('hidden');
-            document.getElementById('storyReaderScreen').classList.add('hidden');
-            document.getElementById('affixScreen').classList.add('hidden');
-            document.getElementById('completionScreen').classList.add('hidden');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            hideAllScreens();
 
             const writingScreen = document.getElementById('writingScreen');
             writingScreen.classList.remove('hidden');
@@ -2334,6 +2359,34 @@
             writingIndex = 0;
             setWritingStage('tebal');
         }
+
+        // Fungsi pembantu untuk menyembunyikan seluruh section layar secara bersih
+        function hideAllScreens() {
+            const screenIds = [
+                'levelSelectionScreen',
+                'practiceScreen',
+                'libraryScreen',
+                'storyReaderScreen',
+                'writingScreen',
+                'affixScreen',
+                'completionScreen'
+            ];
+            screenIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+        }
+
+        // Menyesuaikan ulang ukuran kanvas menebalkan huruf jika layar HP diputar / jendela diubah ukurannya
+        window.addEventListener('resize', () => {
+            const writingScreen = document.getElementById('writingScreen');
+            if (writingScreen && !writingScreen.classList.contains('hidden') && writingStage === 'tebal') {
+                initTracingCanvas();
+            }
+        });
 
         function toggleDeviceTipModal() {
             const modal = document.getElementById('deviceTipModal');
@@ -2459,18 +2512,8 @@
         }
 
         function backToMenu() {
-            window.speechSynthesis.cancel();
-            document.getElementById('practiceScreen').classList.add('hidden');
-            document.getElementById('practiceScreen').classList.remove('flex');
-            document.getElementById('libraryScreen').classList.add('hidden');
-            document.getElementById('libraryScreen').classList.remove('flex');
-            document.getElementById('storyReaderScreen').classList.add('hidden');
-            document.getElementById('storyReaderScreen').classList.remove('flex');
-            document.getElementById('writingScreen').classList.add('hidden');
-            document.getElementById('writingScreen').classList.remove('flex');
-            document.getElementById('affixScreen').classList.add('hidden');
-            document.getElementById('affixScreen').classList.remove('flex');
-            document.getElementById('completionScreen').classList.add('hidden');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            hideAllScreens();
             document.getElementById('levelSelectionScreen').classList.remove('hidden');
         }
 
