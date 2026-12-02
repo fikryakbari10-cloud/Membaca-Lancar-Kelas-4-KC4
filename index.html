@@ -87,9 +87,9 @@
                     <span id="starCount" class="font-black text-amber-800 text-lg">0</span>
                     <span class="text-xs font-bold text-amber-700 hidden sm:inline">Bintang</span>
                 </div>
-                <button onclick="toggleProgressModal()" class="btn-bounce bg-indigo-50 hover:bg-indigo-100 text-indigo-800 p-2.5 rounded-xl border-2 border-indigo-200 font-bold text-sm flex items-center gap-1.5" title="Rapor & Indikator Naik Tingkat">
-                    <i class="fa-solid fa-chart-line text-indigo-600"></i>
-                    <span class="hidden md:inline">Indikator Naik Level</span>
+                <button onclick="toggleProgressModal()" class="btn-bounce bg-indigo-50 hover:bg-indigo-100 text-indigo-800 p-2.5 rounded-xl border-2 border-indigo-200 font-bold text-sm flex items-center gap-1.5" title="Laporan Hasil Belajar & Indikator">
+                    <i class="fa-solid fa-file-lines text-indigo-600"></i>
+                    <span class="hidden md:inline">Laporan Belajar</span>
                 </button>
                 <button onclick="toggleGuideModal()" class="btn-bounce bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl border-2 border-slate-300 font-bold text-sm flex items-center gap-1.5" title="Panduan Guru & Orang Tua">
                     <i class="fa-solid fa-chalkboard-user text-sky-600"></i>
@@ -294,6 +294,23 @@
                         </div>
                         <div class="w-full sm:w-auto bg-white text-orange-700 font-black px-6 py-3.5 rounded-2xl shadow text-center text-sm shrink-0">
                             Belajar Imbuhan <i class="fa-solid fa-puzzle-piece ml-1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Banner Laporan Hasil Belajar (Angka, Deskripsi & Evaluasi Perbaikan) -->
+                    <div onclick="toggleProgressModal()" class="btn-bounce cursor-pointer md:col-span-2 bg-gradient-to-r from-slate-800 via-indigo-900 to-blue-900 rounded-3xl p-6 text-white shadow-lg hover:shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-indigo-400/40">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-white/15 backdrop-blur-sm rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                                📊📋
+                            </div>
+                            <div>
+                                <span class="bg-indigo-500/40 text-indigo-100 text-xs font-black px-3 py-0.5 rounded-full uppercase tracking-wider">Evaluasi Guru & Orang Tua</span>
+                                <h3 class="text-xl font-black mt-1">Laporan Hasil Belajar & Analisis Perbaikan</h3>
+                                <p class="text-xs sm:text-sm text-indigo-200 font-medium mt-1">Lihat rekap nilai angka, deskripsi capaian membaca & menulis, serta daftar materi yang harus diulang atau diperbaiki.</p>
+                            </div>
+                        </div>
+                        <div class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-900 font-black px-6 py-3.5 rounded-2xl shadow text-center text-sm shrink-0">
+                            Buka Rapor Siswa <i class="fa-solid fa-chart-pie ml-1"></i>
                         </div>
                     </div>
 
@@ -705,6 +722,11 @@
                     <div id="evalRecommendationBox" class="p-4 rounded-xl border-2 font-bold text-sm">
                         <!-- Rekomendasi Lanjut atau Ulangi -->
                     </div>
+
+                    <!-- Rincian Materi / Kata yang Perlu Diulang & Diperbaiki -->
+                    <div id="evalRemedialDetailBox" class="bg-white p-4 rounded-xl border-2 border-slate-200 space-y-2 text-sm">
+                        <!-- Diisi otomatis oleh JS -->
+                    </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
@@ -723,29 +745,64 @@
 
     </main>
 
-    <!-- Modal Rapor & Indikator Naik Tingkat (Untuk Guru & Siswa) -->
-    <div id="progressModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-4 border-indigo-200 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-xl font-black text-indigo-950"><i class="fa-solid fa-chart-line text-indigo-600 mr-2"></i>Rapor & Indikator Kenaikan Tingkat</h3>
-                <button onclick="toggleProgressModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
+    <!-- Modal Rapor & Laporan Hasil Belajar Siswa (Angka, Deskripsi, & Perbaikan) -->
+    <div id="progressModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl border-4 border-indigo-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b-2 border-slate-100">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-800 text-[11px] font-black px-3 py-0.5 rounded-full uppercase">Rapor Perkembangan Literasi</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-indigo-950 mt-1"><i class="fa-solid fa-file-signature text-indigo-600 mr-2"></i>Laporan Hasil Belajar Siswa</h3>
+                </div>
+                <button onclick="toggleProgressModal()" class="text-slate-400 hover:text-slate-700 text-3xl font-bold leading-none">&times;</button>
             </div>
-            
-            <p class="text-sm text-slate-600 font-medium mb-4">
-                Berikut adalah catatan kemajuan membaca siswa beserta syarat indikator untuk berpindah ke tingkat berikutnya:
-            </p>
 
-            <div id="modalProgressDetails" class="space-y-4">
+            <!-- Input Nama Siswa (Opsional untuk Laporan Guru) -->
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <label for="studentNameInput" class="text-xs font-black text-slate-600 uppercase">Nama Siswa Kelas 4:</label>
+                <input type="text" id="studentNameInput" onchange="saveStudentName()" placeholder="Ketik nama siswa di sini..." 
+                    class="w-full sm:w-72 bg-white border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none rounded-xl px-3 py-1.5 text-sm font-extrabold text-slate-800">
+            </div>
+
+            <!-- Ringkasan Nilai Angka Keseluruhan -->
+            <div id="reportSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
                 <!-- Dirender oleh JS -->
             </div>
 
+            <!-- Deskripsi Naratif Hasil Belajar -->
+            <div id="reportNarrativeBox" class="bg-gradient-to-br from-indigo-50 to-sky-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 mb-5">
+                <!-- Dirender oleh JS -->
+            </div>
+
+            <!-- Daftar Hal yang Harus Diulang & Diperbaiki -->
+            <div id="reportRemedialBox" class="bg-amber-50/80 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 mb-5">
+                <!-- Dirender oleh JS -->
+            </div>
+
+            <!-- Rincian Capaian Per Tingkat & Indikator Naik Level -->
+            <h4 class="font-black text-slate-800 text-base mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-layer-group text-indigo-600"></i> Rincian Nilai Angka & Indikator Per Level:
+            </h4>
+            <div id="modalProgressDetails" class="space-y-3">
+                <!-- Dirender oleh JS -->
+            </div>
+
+            <!-- Notifikasi Salin Laporan -->
+            <p id="copyReportFeedback" class="hidden mt-4 text-center text-xs font-extrabold text-emerald-700 bg-emerald-100 py-2 px-3 rounded-xl">
+                ✅ Teks laporan hasil belajar berhasil disalin! Silakan tempel (Paste) di WhatsApp atau dokumen catatan guru.
+            </p>
+
             <div class="mt-6 flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-slate-200">
                 <button onclick="resetAllProgress()" class="text-xs font-bold text-rose-600 hover:underline">
-                    <i class="fa-solid fa-trash-can mr-1"></i> Reset Data Kemajuan Siswa
+                    <i class="fa-solid fa-trash-can mr-1"></i> Reset Semua Nilai
                 </button>
-                <button onclick="toggleProgressModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-6 py-2.5 rounded-xl">
-                    Tutup Laporan
-                </button>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copyLearningReport()" class="btn-bounce bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-copy"></i> Salin Laporan (WA/Catatan)
+                    </button>
+                    <button onclick="toggleProgressModal()" class="btn-bounce bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-sm">
+                        Tutup
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1415,17 +1472,40 @@
             audioHelpClicks: 0,
             wordHelpClicks: 0,
             itemStartTime: 0,
-            totalReadingSeconds: 0
+            totalReadingSeconds: 0,
+            weakItems: [] // Menyimpan bacaan/kata yang salah atau butuh banyak bantuan suara
         };
 
-        // Data Kemajuan Tersimpan (LocalStorage) untuk Indikator Naik Tingkat
+        // Data Kemajuan Tersimpan (LocalStorage) untuk Indikator Naik Tingkat & Laporan Belajar
         let savedProgress = JSON.parse(localStorage.getItem('jagoMembacaProgress')) || {};
         let levelProgress = {
-            mudah: savedProgress.mudah || { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' },
-            sedang: savedProgress.sedang || { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' },
-            sulit: savedProgress.sulit || { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' },
-            sangat_sulit: savedProgress.sangat_sulit || { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' }
+            mudah: savedProgress.mudah || { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] },
+            sedang: savedProgress.sedang || { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] },
+            sulit: savedProgress.sulit || { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] },
+            sangat_sulit: savedProgress.sangat_sulit || { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] }
         };
+
+        // Pelacakan Tambahan (Menulis, Imbuhan, Cerita, & Nama Siswa)
+        let extraProgress = JSON.parse(localStorage.getItem('jagoMembacaExtraProgress')) || {
+            studentName: '',
+            writingCompleted: [],
+            affixCompleted: [],
+            affixMistakes: [],
+            storiesCompleted: []
+        };
+
+        function saveExtraProgress() {
+            localStorage.setItem('jagoMembacaExtraProgress', JSON.stringify(extraProgress));
+        }
+
+        function saveStudentName() {
+            const input = document.getElementById('studentNameInput');
+            if (input) {
+                extraProgress.studentName = input.value.trim();
+                saveExtraProgress();
+                renderProgressModalContent();
+            }
+        }
 
         // State Pustaka Cerita
         let activeStory = null;
@@ -1547,6 +1627,11 @@
                         if (!affixQuizAnswered) {
                             addStar(1);
                             affixQuizAnswered = true;
+                            if (!extraProgress.affixCompleted.includes(item.fullWord)) {
+                                extraProgress.affixCompleted.push(item.fullWord);
+                            }
+                            extraProgress.affixMistakes = extraProgress.affixMistakes.filter(w => w !== item.fullWord);
+                            saveExtraProgress();
                             if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 55, origin: { y: 0.7 } });
                         }
                         optionsEl.querySelectorAll('button').forEach(b => b.disabled = true);
@@ -1554,6 +1639,10 @@
                     } else {
                         btn.className = 'p-3.5 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-base flex items-center justify-center gap-2 opacity-70';
                         btn.disabled = true;
+                        if (!extraProgress.affixMistakes.includes(item.fullWord)) {
+                            extraProgress.affixMistakes.push(item.fullWord);
+                            saveExtraProgress();
+                        }
                         feedbackEl.className = 'mt-3 font-extrabold text-sm text-rose-600';
                         feedbackEl.textContent = `🤔 Belum tepat, perhatikan awalan "${item.prefix}" pada kotak di atas ya!`;
                         speakSingleWord('Coba lagi ya.');
@@ -1656,6 +1745,125 @@
         }
 
         function renderProgressModalContent() {
+            const nameInput = document.getElementById('studentNameInput');
+            if (nameInput) nameInput.value = extraProgress.studentName || '';
+
+            const studentLabel = extraProgress.studentName ? extraProgress.studentName : 'Siswa Kelas 4';
+            const levels = ['mudah', 'sedang', 'sulit', 'sangat_sulit'];
+            const levelTitles = {
+                mudah: 'Level 1 (Mudah)',
+                sedang: 'Level 2 (Sedang)',
+                sulit: 'Level 3 (Sulit)',
+                sangat_sulit: 'Level 4 (Sangat Sulit)'
+            };
+
+            // Hitung nilai angka rata-rata membaca & progres komponen lain
+            const attemptedLevels = levels.filter(l => levelProgress[l].attempts > 0);
+            const avgReadingScore = attemptedLevels.length > 0
+                ? Math.round(attemptedLevels.reduce((sum, l) => sum + levelProgress[l].bestAccuracy, 0) / attemptedLevels.length)
+                : 0;
+            const passedCount = levels.filter(l => levelProgress[l].passed).length;
+            const writingScore = Math.round((extraProgress.writingCompleted.length / writingData.length) * 100);
+            const affixScore = Math.round((extraProgress.affixCompleted.length / affixData.length) * 100);
+            const storyCount = extraProgress.storiesCompleted.length;
+
+            // Tentukan Predikat Angka & Huruf
+            let gradePredikat = 'Belum Dinilai';
+            let gradeColor = 'text-slate-600';
+            if (attemptedLevels.length > 0) {
+                if (avgReadingScore >= 90) { gradePredikat = 'A (Sangat Baik)'; gradeColor = 'text-emerald-600'; }
+                else if (avgReadingScore >= 80) { gradePredikat = 'B (Baik / Lancar)'; gradeColor = 'text-sky-600'; }
+                else if (avgReadingScore >= 65) { gradePredikat = 'C (Cukup / Transisi)'; gradeColor = 'text-amber-600'; }
+                else { gradePredikat = 'D (Perlu Bimbingan)'; gradeColor = 'text-rose-600'; }
+            }
+
+            // 1. Render Kartu Nilai Angka
+            const summaryEl = document.getElementById('reportSummaryCards');
+            summaryEl.innerHTML = `
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 text-center">
+                    <p class="text-[11px] font-extrabold text-indigo-700 uppercase">Nilai Membaca</p>
+                    <p class="text-2xl sm:text-3xl font-black text-indigo-950 mt-1">${avgReadingScore}</p>
+                    <p class="text-[11px] font-bold ${gradeColor}">${gradePredikat}</p>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center">
+                    <p class="text-[11px] font-extrabold text-emerald-700 uppercase">Level Lulus</p>
+                    <p class="text-2xl sm:text-3xl font-black text-emerald-900 mt-1">${passedCount} / 4</p>
+                    <p class="text-[11px] font-bold text-emerald-700">Tingkat Tuntas</p>
+                </div>
+                <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-3 text-center">
+                    <p class="text-[11px] font-extrabold text-teal-700 uppercase">Latihan Menulis</p>
+                    <p class="text-2xl sm:text-3xl font-black text-teal-900 mt-1">${writingScore}%</p>
+                    <p class="text-[11px] font-bold text-teal-700">${extraProgress.writingCompleted.length}/${writingData.length} Kata</p>
+                </div>
+                <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-3 text-center">
+                    <p class="text-[11px] font-extrabold text-orange-700 uppercase">Imbuhan & Cerita</p>
+                    <p class="text-2xl sm:text-3xl font-black text-orange-900 mt-1">${affixScore}%</p>
+                    <p class="text-[11px] font-bold text-orange-700">${storyCount} Buku Dibaca</p>
+                </div>
+            `;
+
+            // 2. Susun Deskripsi Naratif Hasil Belajar
+            let narrativeText = '';
+            if (attemptedLevels.length === 0 && extraProgress.writingCompleted.length === 0 && extraProgress.affixCompleted.length === 0) {
+                narrativeText = `<strong>${studentLabel}</strong> belum menyelesaikan sesi evaluasi latihan. Silakan mulai berlatih dari <strong>Level 1 (Mudah)</strong> dan <strong>Latihan Menulis Bertahap</strong> agar sistem dapat merekam capaian angka dan analisis perkembangan belajarnya secara otomatis.`;
+            } else {
+                const highestPassedIdx = levels.map(l => levelProgress[l].passed).lastIndexOf(true);
+                const levelDesc = highestPassedIdx >= 0
+                    ? `telah menunjukkan ketuntasan hingga <strong>${levelTitles[levels[highestPassedIdx]]}</strong>`
+                    : `masih berada pada tahap penguatan dasar mengeja ke membaca kata utuh`;
+
+                const writingDesc = extraProgress.writingCompleted.length >= 5
+                    ? `Keterampilan menulis bertahap sudah berkembang baik (${extraProgress.writingCompleted.length} kata dikuasai).`
+                    : `Keterampilan menulis bertahap masih perlu terus dilatih (${extraProgress.writingCompleted.length} dari ${writingData.length} kata).`;
+
+                narrativeText = `Berdasarkan hasil latihan, <strong>${studentLabel}</strong> memperoleh rata-rata nilai membaca <strong>${avgReadingScore} (${gradePredikat})</strong> dan ${levelDesc}. ${writingDesc} Total bintang apresiasi yang telah dikumpulkan adalah <strong>${stars} bintang</strong>.`;
+            }
+
+            document.getElementById('reportNarrativeBox').innerHTML = `
+                <h4 class="font-black text-indigo-950 text-sm sm:text-base mb-1.5 flex items-center gap-2">
+                    <i class="fa-solid fa-comment-dots text-indigo-600"></i> Deskripsi Capaian Hasil Belajar:
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${narrativeText}</p>
+            `;
+
+            // 3. Susun Daftar Apa yang Harus Diulang & Diperbaiki
+            const remedialItems = [];
+            levels.forEach(lvl => {
+                const p = levelProgress[lvl];
+                if (p.attempts > 0 && !p.passed) {
+                    remedialItems.push(`<strong>Ulangi ${levelTitles[lvl]}:</strong> Skor terbaik baru mencapai <strong>${p.bestAccuracy}%</strong> (syarat lulus minimal <strong>80%</strong> dan mandiri tanpa terlalu sering menekan tombol suara).`);
+                }
+                if (p.weakTopics && p.weakTopics.length > 0) {
+                    remedialItems.push(`<strong>Perbaiki Bacaan pada ${levelTitles[lvl]}:</strong> Masih ditemukan keraguan atau kesalahan pemahaman pada bacaan: <em>"${p.weakTopics.join(', ')}"</em>.`);
+                }
+            });
+
+            if (extraProgress.affixMistakes && extraProgress.affixMistakes.length > 0) {
+                remedialItems.push(`<strong>Perbaiki Kata Berimbuhan:</strong> Perlu melatih kembali penggunaan awalan pada kata: <em>${extraProgress.affixMistakes.join(', ')}</em>.`);
+            }
+
+            if (extraProgress.writingCompleted.length < 4) {
+                remedialItems.push(`<strong>Tingkatkan Latihan Menulis:</strong> Siswa baru menyelesaikan ${extraProgress.writingCompleted.length} kata menulis. Disarankan rutin berlatih tahap <em>Tebalkan</em> lalu <em>Susun Suku Kata</em>.`);
+            }
+
+            if (remedialItems.length === 0) {
+                if (attemptedLevels.length === 0) {
+                    remedialItems.push('Mulai latihan membaca Level 1 (Mudah) untuk melihat analisis bagian mana yang perlu diperbaiki.');
+                } else {
+                    remedialItems.push('🎉 Hebat! Tidak ada materi tertinggal pada level yang sudah dikerjakan. Lanjutkan ke level berikutnya atau baca Pustaka Cerita Bergambar!');
+                }
+            }
+
+            document.getElementById('reportRemedialBox').innerHTML = `
+                <h4 class="font-black text-amber-950 text-sm sm:text-base mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-screwdriver-wrench text-amber-600"></i> Hal yang Harus Diulang & Diperbaiki:
+                </h4>
+                <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-amber-950 font-medium">
+                    ${remedialItems.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+            `;
+
+            // 4. Render Rincian Per Level & Indikator
             const container = document.getElementById('modalProgressDetails');
             const criteria = [
                 {
@@ -1663,9 +1871,8 @@
                     name: 'Level 1: MUDAH (Menyambung Suku Kata)',
                     color: 'emerald',
                     indicators: [
-                        'Mampu membaca kata 2-3 suku kata dan diftong (ng, ny) tanpa mengeja terputus-putus.',
-                        'Skor ketepatan pemahaman kata minimal 80% pada percobaan pertama.',
-                        'Tidak lagi bergantung pada bantuan suara pada setiap kata.'
+                        'Membaca kata 2-3 suku kata & diftong (ng, ny) tanpa mengeja terputus.',
+                        'Nilai ketepatan minimal 80 dan mandiri tanpa bergantung audio.'
                     ]
                 },
                 {
@@ -1673,9 +1880,8 @@
                     name: 'Level 2: SEDANG (Membaca Kalimat Utuh)',
                     color: 'amber',
                     indicators: [
-                        'Mampu membaca kalimat tunggal (5-8 kata) dengan jeda yang wajar.',
-                        'Skor ketepatan pemahaman isi kalimat minimal 80%.',
-                        'Mampu membaca mandiri tanpa menyalakan warna suku kata secara terus-menerus.'
+                        'Membaca kalimat tunggal (5-8 kata) dengan intonasi dan jeda wajar.',
+                        'Nilai ketepatan pemahaman kalimat minimal 80.'
                     ]
                 },
                 {
@@ -1683,9 +1889,8 @@
                     name: 'Level 3: SULIT (Membaca Paragraf & Pemahaman)',
                     color: 'rose',
                     indicators: [
-                        'Mampu membaca paragraf pendek (3-5 kalimat) secara lancar dan utuh.',
-                        'Mampu menyimpulkan informasi tersurat dari bacaan (skor ≥ 80%).',
-                        'Siap naik ke tantangan wacana 2 paragraf pada Level 4.'
+                        'Membaca paragraf pendek (3-5 kalimat) secara lancar dan utuh.',
+                        'Menemukan informasi tersurat bacaan dengan nilai minimal 80.'
                     ]
                 },
                 {
@@ -1693,9 +1898,8 @@
                     name: 'Level 4: SANGAT SULIT (Wacana Panjang & Ide Pokok)',
                     color: 'purple',
                     indicators: [
-                        'Mampu membaca wacana informatif 2 paragraf penuh dengan kosakata baku & imbuhan kompleks.',
-                        'Mampu menentukan ide pokok serta hubungan sebab-akibat dalam bacaan (skor ≥ 80%).',
-                        'Sudah mahir membaca setara standar literasi kelas 4 SD.'
+                        'Membaca wacana informatif 2 paragraf penuh dengan kosakata baku.',
+                        'Menentukan ide pokok & sebab-akibat bacaan dengan nilai minimal 80.'
                     ]
                 }
             ];
@@ -1703,17 +1907,17 @@
             container.innerHTML = criteria.map(c => {
                 const prog = levelProgress[c.key];
                 const statusBadge = prog.passed 
-                    ? `<span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-black">✅ LULUS (Skor Terbaik: ${prog.bestAccuracy}%)</span>`
-                    : `<span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-black">⏳ Belum Lulus (Skor Terbaik: ${prog.bestAccuracy}%)</span>`;
+                    ? `<span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-black">✅ LULUS (Nilai: ${prog.bestAccuracy})</span>`
+                    : `<span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-black">⏳ Belum Lulus (Nilai: ${prog.bestAccuracy} | Latihan: ${prog.attempts}x)</span>`;
 
                 return `
                     <div class="bg-${c.color}-50/60 border-2 border-${c.color}-200 rounded-2xl p-4">
-                        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                            <h4 class="font-black text-slate-800 text-base">${c.name}</h4>
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                            <h4 class="font-black text-slate-800 text-sm sm:text-base">${c.name}</h4>
                             ${statusBadge}
                         </div>
-                        <p class="text-xs font-extrabold text-slate-500 uppercase mb-1.5">Syarat Indikator Naik Tingkat:</p>
-                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1 font-medium">
+                        <p class="text-[11px] font-bold text-slate-500 mb-1">Tempo Terakhir: ${prog.lastSpeed || '-'} • Kemandirian: ${prog.lastIndependence || '-'}</p>
+                        <ul class="list-disc list-inside text-xs text-slate-700 space-y-0.5 font-medium">
                             ${c.indicators.map(ind => `<li>${ind}</li>`).join('')}
                         </ul>
                     </div>
@@ -1721,14 +1925,74 @@
             }).join('');
         }
 
+        function copyLearningReport() {
+            const studentLabel = extraProgress.studentName || 'Siswa Kelas 4';
+            const levels = ['mudah', 'sedang', 'sulit', 'sangat_sulit'];
+            const levelNames = { mudah: 'Level 1 (Mudah)', sedang: 'Level 2 (Sedang)', sulit: 'Level 3 (Sulit)', sangat_sulit: 'Level 4 (Sangat Sulit)' };
+            const attempted = levels.filter(l => levelProgress[l].attempts > 0);
+            const avgScore = attempted.length > 0
+                ? Math.round(attempted.reduce((s, l) => s + levelProgress[l].bestAccuracy, 0) / attempted.length)
+                : 0;
+
+            let lines = [
+                `📋 *LAPORAN HASIL BELAJAR MEMBACA & MENULIS*`,
+                `Nama Siswa: ${studentLabel}`,
+                `Rata-rata Nilai Membaca: ${avgScore}/100 | Bintang: ${stars} ⭐`,
+                `Latihan Menulis: ${extraProgress.writingCompleted.length}/${writingData.length} kata | Imbuhan: ${extraProgress.affixCompleted.length}/${affixData.length} kata`,
+                ``,
+                `*Rincian Per Tingkat:*`
+            ];
+
+            levels.forEach(l => {
+                const p = levelProgress[l];
+                lines.push(`- ${levelNames[l]}: Nilai ${p.bestAccuracy} (${p.passed ? 'Lulus' : 'Belum Lulus'})`);
+            });
+
+            lines.push(``);
+            lines.push(`*Catatan Perbaikan & Pengulangan:*`);
+            levels.forEach(l => {
+                const p = levelProgress[l];
+                if (p.attempts > 0 && !p.passed) {
+                    lines.push(`- Ulangi ${levelNames[l]} hingga nilai minimal 80 tanpa banyak bantuan suara.`);
+                }
+                if (p.weakTopics && p.weakTopics.length > 0) {
+                    lines.push(`- Perbaiki pemahaman pada bacaan: ${p.weakTopics.join(', ')}.`);
+                }
+            });
+            if (extraProgress.affixMistakes.length > 0) {
+                lines.push(`- Latih kembali kata berimbuhan: ${extraProgress.affixMistakes.join(', ')}.`);
+            }
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = lines.join('\n');
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const fb = document.getElementById('copyReportFeedback');
+            if (fb) {
+                fb.classList.remove('hidden');
+                setTimeout(() => fb.classList.add('hidden'), 4000);
+            }
+        }
+
         function resetAllProgress() {
             levelProgress = {
-                mudah: { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' },
-                sedang: { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' },
-                sulit: { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' },
-                sangat_sulit: { passed: false, bestAccuracy: 0, attempts: 0, statusText: 'Belum Selesai' }
+                mudah: { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] },
+                sedang: { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] },
+                sulit: { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] },
+                sangat_sulit: { passed: false, bestAccuracy: 0, lastAccuracy: 0, attempts: 0, lastSpeed: '-', lastIndependence: '-', weakTopics: [] }
+            };
+            extraProgress = {
+                studentName: extraProgress.studentName || '',
+                writingCompleted: [],
+                affixCompleted: [],
+                affixMistakes: [],
+                storiesCompleted: []
             };
             localStorage.setItem('jagoMembacaProgress', JSON.stringify(levelProgress));
+            saveExtraProgress();
             updateHomeLevelIndicators();
             renderProgressModalContent();
         }
@@ -1881,6 +2145,11 @@
             if (!writingCompletedCurrent) {
                 addStar(1);
                 writingCompletedCurrent = true;
+                const item = writingData[writingIndex];
+                if (!extraProgress.writingCompleted.includes(item.clean)) {
+                    extraProgress.writingCompleted.push(item.clean);
+                    saveExtraProgress();
+                }
                 if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 50, origin: { y: 0.7 } });
             }
             speakSingleWord('Bagus sekali! Kamu hebat!');
@@ -1940,6 +2209,10 @@
                             if (!writingCompletedCurrent) {
                                 addStar(2);
                                 writingCompletedCurrent = true;
+                                if (!extraProgress.writingCompleted.includes(item.clean)) {
+                                    extraProgress.writingCompleted.push(item.clean);
+                                    saveExtraProgress();
+                                }
                                 if (typeof confetti === 'function') confetti({ particleCount: 60, spread: 60, origin: { y: 0.7 } });
                             }
                             speakSingleWord('Hebat! Susunan katamu benar, ' + item.clean);
@@ -1972,6 +2245,10 @@
                 if (!writingCompletedCurrent) {
                     addStar(2);
                     writingCompletedCurrent = true;
+                    if (!extraProgress.writingCompleted.includes(item.clean)) {
+                        extraProgress.writingCompleted.push(item.clean);
+                        saveExtraProgress();
+                    }
                     if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 } });
                 }
                 speakSingleWord('Luar biasa! Tulisanmu benar.');
@@ -2150,6 +2427,10 @@
                             if (!storyQuizDone) {
                                 addStar(3);
                                 storyQuizDone = true;
+                                if (!extraProgress.storiesCompleted.includes(activeStory.title)) {
+                                    extraProgress.storiesCompleted.push(activeStory.title);
+                                    saveExtraProgress();
+                                }
                                 if (typeof confetti === 'function') {
                                     confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
                                 }
@@ -2227,7 +2508,8 @@
                 audioHelpClicks: 0,
                 wordHelpClicks: 0,
                 itemStartTime: Date.now(),
-                totalReadingSeconds: 0
+                totalReadingSeconds: 0,
+                weakItems: []
             };
             
             // Sembunyikan semua layar lain, tampilkan layar latihan
@@ -2414,6 +2696,11 @@
             } else {
                 // Jawaban Salah
                 sessionStats.hadWrongAttemptOnCurrent = true;
+                const currentItem = readingData[currentLevel][currentIndex];
+                const itemLabel = currentItem.title || currentItem.text.replace(/\|/g, '').slice(0, 35);
+                if (!sessionStats.weakItems.includes(itemLabel)) {
+                    sessionStats.weakItems.push(itemLabel);
+                }
                 btnElement.className = 'text-left p-3.5 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-base flex items-center gap-3 opacity-75';
                 btnElement.disabled = true;
                 feedbackEl.textContent = '🤔 Belum tepat, coba baca lagi dengan teliti ya!';
@@ -2521,6 +2808,10 @@
 
             // Simpan ke riwayat kemajuan siswa
             levelProgress[currentLevel].attempts += 1;
+            levelProgress[currentLevel].lastAccuracy = accuracy;
+            levelProgress[currentLevel].lastSpeed = isSpeedPass ? 'Lancar' : 'Masih Mengeja';
+            levelProgress[currentLevel].lastIndependence = isIndependentPass ? 'Mandiri' : 'Perlu Bantuan Suara';
+            levelProgress[currentLevel].weakTopics = [...sessionStats.weakItems];
             if (accuracy > levelProgress[currentLevel].bestAccuracy) {
                 levelProgress[currentLevel].bestAccuracy = accuracy;
             }
@@ -2571,7 +2862,34 @@
             `;
 
             const recBox = document.getElementById('evalRecommendationBox');
+            const remedialDetailBox = document.getElementById('evalRemedialDetailBox');
             const btnProceed = document.getElementById('btnProceedNextLevel');
+
+            // Susun rincian apa yang harus diulang/diperbaiki pada sesi ini
+            let remedialNotes = [];
+            if (!isAccuracyPass) {
+                remedialNotes.push(`<li><strong>Pemahaman Bacaan (${accuracy}%):</strong> Perlu diulang karena belum mencapai nilai minimal 80. Ajak siswa membaca perlahan sebelum memilih jawaban.</li>`);
+            }
+            if (!isIndependentPass) {
+                remedialNotes.push(`<li><strong>Kemandirian Membaca:</strong> Siswa masih menekan bantuan suara sebanyak ${totalAudioHelp} kali. Latih siswa membaca mandiri tanpa menekan tombol suara.</li>`);
+            }
+            if (!isSpeedPass) {
+                remedialNotes.push(`<li><strong>Kelancaran Tempo (${avgSecondsPerItem} dtk/bacaan):</strong> Tempo masih pelan karena mengeja. Latih membaca ulang kata-kata yang sudah dikenali agar lebih lancar.</li>`);
+            }
+            if (sessionStats.weakItems.length > 0) {
+                remedialNotes.push(`<li><strong>Bacaan/Kata yang Perlu Diulang:</strong> <em>"${sessionStats.weakItems.join(', ')}"</em>.</li>`);
+            }
+
+            if (remedialNotes.length > 0) {
+                remedialDetailBox.innerHTML = `
+                    <p class="font-black text-rose-800 flex items-center gap-1.5"><i class="fa-solid fa-list-check text-rose-600"></i> Bagian yang Harus Diulang & Diperbaiki:</p>
+                    <ul class="list-disc list-inside text-slate-700 font-medium space-y-1 text-xs sm:text-sm">${remedialNotes.join('')}</ul>
+                `;
+            } else {
+                remedialDetailBox.innerHTML = `
+                    <p class="font-black text-emerald-800 flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-500"></i> Analisis Sesi: Tidak ada bagian yang perlu diulang, seluruh bacaan dikuasai dengan sangat baik!</p>
+                `;
+            }
 
             if (isLevelPassed) {
                 addStar(3);
