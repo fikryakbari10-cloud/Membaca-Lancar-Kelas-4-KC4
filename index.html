@@ -82,6 +82,15 @@
 
             <!-- Skor Bintang & Bantuan -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Hari, Tanggal & Jam Real-Time -->
+                <div id="liveDateTimeBox" class="hidden sm:flex items-center gap-2 bg-sky-50 border-2 border-sky-200 px-3 py-1.5 rounded-xl text-sky-900">
+                    <i class="fa-regular fa-calendar-check text-sky-600 text-sm"></i>
+                    <div class="leading-tight">
+                        <p id="liveDateText" class="text-[11px] font-extrabold text-sky-900">Memuat tanggal...</p>
+                        <p id="liveTimeText" class="text-xs font-black text-sky-700 tracking-wide">00:00:00</p>
+                    </div>
+                </div>
+
                 <div class="bg-amber-100 border-2 border-amber-300 px-3 sm:px-4 py-1.5 rounded-full flex items-center gap-2 shadow-inner">
                     <i class="fa-solid fa-star text-amber-500 text-lg animate-pulse"></i>
                     <span id="starCount" class="font-black text-amber-800 text-lg">0</span>
@@ -103,6 +112,11 @@
                     <span class="hidden lg:inline">Pasang di HP</span>
                 </button>
             </div>
+        </div>
+        <!-- Bar Hari, Tanggal & Waktu Khusus Layar HP Kecil -->
+        <div class="sm:hidden bg-sky-50/90 border-t border-sky-200 px-4 py-1.5 flex items-center justify-between text-xs font-extrabold text-sky-900">
+            <span id="liveDateTextMobile"><i class="fa-regular fa-calendar text-sky-600 mr-1"></i> Memuat tanggal...</span>
+            <span id="liveTimeTextMobile" class="font-black text-sky-700"><i class="fa-regular fa-clock text-sky-600 mr-1"></i> 00:00:00</span>
         </div>
     </header>
 
@@ -1561,6 +1575,47 @@
         rotateMotivation(false);
 
         // ==========================================
+        // JAM & TANGGAL REAL-TIME BAHASA INDONESIA
+        // ==========================================
+        function getFormattedIndonesianDateTime() {
+            const now = new Date();
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const dayName = days[now.getDay()];
+            const dateNum = now.getDate();
+            const monthName = months[now.getMonth()];
+            const yearNum = now.getFullYear();
+
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+
+            return {
+                dateStr: `${dayName}, ${dateNum} ${monthName} ${yearNum}`,
+                timeStr: `${hh}:${mm}:${ss}`
+            };
+        }
+
+        function updateLiveClock() {
+            const { dateStr, timeStr } = getFormattedIndonesianDateTime();
+            const dateEl = document.getElementById('liveDateText');
+            const timeEl = document.getElementById('liveTimeText');
+            const dateMobEl = document.getElementById('liveDateTextMobile');
+            const timeMobEl = document.getElementById('liveTimeTextMobile');
+
+            if (dateEl) dateEl.textContent = dateStr;
+            if (timeEl) timeEl.textContent = `Pukul ${timeStr}`;
+            if (dateMobEl) dateMobEl.innerHTML = `<i class="fa-regular fa-calendar text-sky-600 mr-1"></i> ${dateStr}`;
+            if (timeMobEl) timeMobEl.innerHTML = `<i class="fa-regular fa-clock text-sky-600 mr-1"></i> ${timeStr}`;
+        }
+
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+
+        // ==========================================
         // LOGIKA LATIHAN KATA BERIMBUHAN (me-, ber-, di-, ter-)
         // ==========================================
         function openAffixMode() {
@@ -1930,6 +1985,7 @@
 
         function copyLearningReport() {
             const studentLabel = extraProgress.studentName || 'Siswa Kelas 4';
+            const { dateStr, timeStr } = getFormattedIndonesianDateTime();
             const levels = ['mudah', 'sedang', 'sulit', 'sangat_sulit'];
             const levelNames = { mudah: 'Level 1 (Mudah)', sedang: 'Level 2 (Sedang)', sulit: 'Level 3 (Sulit)', sangat_sulit: 'Level 4 (Sangat Sulit)' };
             const attempted = levels.filter(l => levelProgress[l].attempts > 0);
@@ -1939,6 +1995,7 @@
 
             let lines = [
                 `📋 *LAPORAN HASIL BELAJAR MEMBACA & MENULIS*`,
+                `Hari/Tanggal: ${dateStr} (Pukul ${timeStr})`,
                 `Nama Siswa: ${studentLabel}`,
                 `Rata-rata Nilai Membaca: ${avgScore}/100 | Bintang: ${stars} ⭐`,
                 `Latihan Menulis: ${extraProgress.writingCompleted.length}/${writingData.length} kata | Imbuhan: ${extraProgress.affixCompleted.length}/${affixData.length} kata`,
