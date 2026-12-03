@@ -270,9 +270,9 @@
                                 📖✨
                             </div>
                             <div>
-                                <span class="bg-white/25 text-white text-xs font-black px-3 py-0.5 rounded-full uppercase tracking-wider">Pojok Literasi</span>
+                                <span class="bg-white/25 text-white text-xs font-black px-3 py-0.5 rounded-full uppercase tracking-wider">Pojok Literasi (14 Buku)</span>
                                 <h3 class="text-xl font-black mt-1">Pustaka Cerita Bergambar</h3>
-                                <p class="text-xs sm:text-sm text-indigo-100 font-medium mt-1">Baca buku cerita bergambar & cerpen anak dengan bantuan suara per halaman.</p>
+                                <p class="text-xs sm:text-sm text-indigo-100 font-medium mt-1">Baca 7 buku cerita bergambar & 7 cerpen anak dengan bantuan suara per halaman.</p>
                             </div>
                         </div>
                         <div class="bg-white text-indigo-700 font-black px-5 py-3 rounded-2xl shadow text-center text-sm">
@@ -516,14 +516,14 @@
                 <button onclick="backToMenu()" class="btn-bounce bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl font-bold text-sm flex items-center gap-2">
                     <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu
                 </button>
-                <h2 class="text-lg sm:text-xl font-black text-purple-900"><i class="fa-solid fa-swatchbook text-purple-500 mr-2"></i>Pustaka Literasi SD</h2>
+                <h2 class="text-lg sm:text-xl font-black text-purple-900"><i class="fa-solid fa-swatchbook text-purple-500 mr-2"></i>Pustaka Literasi SD (<span id="libraryTotalBadge">14</span> Buku)</h2>
                 <div class="w-20 hidden sm:block"></div>
             </div>
 
             <div class="flex flex-wrap gap-2 justify-center">
-                <button onclick="filterStories('semua')" id="filter-semua" class="px-5 py-2 rounded-full font-extrabold text-sm bg-purple-600 text-white shadow">Semua Buku</button>
-                <button onclick="filterStories('bergambar')" id="filter-bergambar" class="px-5 py-2 rounded-full font-extrabold text-sm bg-white text-purple-800 border-2 border-purple-200 hover:bg-purple-50">🎨 Cerita Bergambar (Berhalaman)</button>
-                <button onclick="filterStories('cerpen')" id="filter-cerpen" class="px-5 py-2 rounded-full font-extrabold text-sm bg-white text-purple-800 border-2 border-purple-200 hover:bg-purple-50">📝 Cerita Pendek Literasi</button>
+                <button onclick="filterStories('semua')" id="filter-semua" class="px-5 py-2 rounded-full font-extrabold text-sm bg-purple-600 text-white shadow">Semua Buku (14)</button>
+                <button onclick="filterStories('bergambar')" id="filter-bergambar" class="px-5 py-2 rounded-full font-extrabold text-sm bg-white text-purple-800 border-2 border-purple-200 hover:bg-purple-50">🎨 Cerita Bergambar (7)</button>
+                <button onclick="filterStories('cerpen')" id="filter-cerpen" class="px-5 py-2 rounded-full font-extrabold text-sm bg-white text-purple-800 border-2 border-purple-200 hover:bg-purple-50">📝 Cerita Pendek Literasi (7)</button>
             </div>
 
             <div id="storyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -908,11 +908,7 @@
             { category: "literasi", word: "ra|mah", clean: "ramah", pos: "adjektiva (kata sifat)", meaning: "Baik hati dan menarik budi bahasanya; manis tutur kata dan sikapnya.", example: "Warga desa menyambut tamu dengan senyuman yang ramah.", synonym: "santun, bersahabat" },
             { category: "literasi", word: "te|kun", clean: "tekun", pos: "adjektiva (kata sifat)", meaning: "Rajin, keras hati, dan bersungguh-sungguh dalam belajar atau bekerja.", example: "Raka berlatih membaca dengan tekun setiap sore.", synonym: "rajin, gigih" },
 
-            // ==========================================
-            // TAMBAHAN 150 KOSAKATA BAKU NASIONAL KBBI
-            // ==========================================
-
-            // Tambahan Kebangsaan & Pancasila (38 kata)
+            // Tambahan Kebangsaan & Pancasila
             { category: "kebangsaan", word: "a|dil", clean: "adil", pos: "adjektiva (kata sifat)", meaning: "Sama berat; tidak berat sebelah; tidak memihak; berpihak kepada yang benar.", example: "Pemimpin yang adil selalu memperlakukan semua warga dengan setara.", synonym: "jujur, berimbang" },
             { category: "kebangsaan", word: "a|ma|nah", clean: "amanah", pos: "nomina (kata benda)", meaning: "Sesuatu yang dipercayakan kepada orang lain; dapat dipercaya dan setia.", example: "Ketua kelas harus menjalankan tugasnya dengan penuh amanah.", synonym: "kepercayaan, tanggung jawab" },
             { category: "kebangsaan", word: "a|sas", clean: "asas", pos: "nomina (kata benda)", meaning: "Hukum dasar; dasar atau cita-cita yang menjadi tumpuan berpikir atau berpendapat.", example: "Koperasi sekolah dijalankan berdasarkan asas kekeluargaan.", synonym: "dasar, prinsip" },
@@ -952,7 +948,7 @@
             { category: "kebangsaan", word: "ta|nah a|ir", clean: "tanah air", pos: "nomina (kata benda)", meaning: "Negeri tempat kelahiran; negara tumpah darah.", example: "Cinta tanah air dapat ditunjukkan dengan bangga memakai produk dalam negeri.", synonym: "negeri asal, ibu pertiwi" },
             { category: "kebangsaan", word: "u|pa|ca|ra", clean: "upacara", pos: "nomina (kata benda)", meaning: "Tanda-tanda kebesaran; rangkaian tindakan atau perbuatan yang terikat pada aturan tertentu.", example: "Setiap hari Senin pagi siswa mengikuti upacara bendera di lapangan.", synonym: "seremoni, perayaan" },
 
-            // Tambahan Sains & Alam (38 kata)
+            // Tambahan Sains & Alam
             { category: "sains", word: "a|er|o|bi|ka", clean: "aerobika", pos: "nomina (kata benda)", meaning: "Sifat makhluk hidup yang memerlukan oksigen bebas untuk hidup dan bernapas.", example: "Manusia dan hewan darat termasuk makhluk hidup yang bersifat aerobika.", synonym: "memerlukan oksigen" },
             { category: "sains", word: "a|kar", clean: "akar", pos: "nomina (kata benda)", meaning: "Bagian tumbuhan yang biasanya tertanam di dalam tanah sebagai penguat dan pengisap air.", example: "Akar pohon beringin tumbuh sangat kuat menembus tanah.", synonym: "pangkal tumbuhan" },
             { category: "sains", word: "a|lam", clean: "alam", pos: "nomina (kata benda)", meaning: "Segala yang ada di langit dan di bumi; lingkungan kehidupan.", example: "Kita harus menjaga kelestarian alam agar tidak terjadi bencana banjir.", synonym: "semesta, lingkungan" },
@@ -992,7 +988,7 @@
             { category: "sains", word: "su|hu", clean: "suhu", pos: "nomina (kata benda)", meaning: "Ukuran kuantitatif terhadap temperatur; panas dan dingin yang diukur dengan termometer.", example: "Suhu udara di daerah pegunungan terasa sangat sejuk.", synonym: "temperatur, derajat panas" },
             { category: "sains", word: "ta|ta sur|ya", clean: "tata surya", pos: "nomina (kata benda)", meaning: "Susunan benda-benda langit yang terdiri atas matahari sebagai pusat dan planet yang mengelilinginya.", example: "Bumi adalah planet ketiga dalam susunan tata surya kita.", synonym: "sistem matahari" },
 
-            // Tambahan Budaya Nusantara (37 kata)
+            // Tambahan Budaya Nusantara
             { category: "budaya", word: "ang|klung", clean: "angklung", pos: "nomina (kata benda)", meaning: "Alat musik tradisional dari Jawa Barat yang terbuat dari tabung bambu dan dibunyikan dengan digoyangkan.", example: "Siswa berlatih memainkan lagu daerah menggunakan alat musik angklung.", synonym: "alat musik bambu" },
             { category: "budaya", word: "a|nyam|an", clean: "anyaman", pos: "nomina (kata benda)", meaning: "Hasil pekerjaan menjalin bilah bambu, rotan, atau pandan secara bersilang.", example: "Nenek membuat keranjang belanja dari anyaman bambu yang rapi.", synonym: "jalinan" },
             { category: "budaya", word: "ba|ha|sa da|e|rah", clean: "bahasa daerah", pos: "nomina (kata benda)", meaning: "Bahasa yang lazim dipakai di suatu daerah atau suku bangsa tertentu.", example: "Indonesia memiliki ratusan bahasa daerah yang memperkaya budaya bangsa.", synonym: "bahasa ibu" },
@@ -1031,7 +1027,7 @@
             { category: "budaya", word: "u|kir|an", clean: "ukiran", pos: "nomina (kata benda)", meaning: "Hasil mengukir atau memahat kayu dan batu sehingga membentuk hiasan timbul.", example: "Ukiran kayu Jepara terkenal hingga ke mancanegara.", synonym: "pahatan" },
             { category: "budaya", word: "wa|yang", clean: "wayang", pos: "nomina (kata benda)", meaning: "Boneka tiruan orang yang terbuat dari pahatan kulit atau kayu untuk mempertunjukkan lakon.", example: "Pertunjukan wayang mengajarkan nilai kebaikan melawan kejahatan.", synonym: "kesenian lakon" },
 
-            // Tambahan Bahasa & Karakter (37 kata)
+            // Tambahan Bahasa & Karakter
             { category: "literasi", word: "ak|tif", clean: "aktif", pos: "adjektiva (kata sifat)", meaning: "Giat bekerja atau berusaha; dinamis dan bersemangat.", example: "Siswa aktif bertanya saat berdiskusi di dalam kelas.", synonym: "giat, bersemangat" },
             { category: "literasi", word: "a|ma|nat", clean: "amanat", pos: "nomina (kata benda)", meaning: "Pesan moral atau nasihat baik yang ingin disampaikan pengarang melalui cerita.", example: "Amanat cerita Kiko si Kura-Kura adalah tidak boleh sombong.", synonym: "pesan moral, nasihat" },
             { category: "literasi", word: "a|lu|r", clean: "alur", pos: "nomina (kata benda)", meaning: "Rangkaian peristiwa yang direka dan dijalin dengan saksama dalam sebuah cerita.", example: "Alur cerita pendek itu sangat menarik dari awal hingga akhir.", synonym: "jalan cerita" },
@@ -1222,7 +1218,7 @@
         ];
 
         /**
-         * KOLEKSI ILUSTRASI SVG RAMAH ANAK UNTUK CERITA BERGAMBAR
+         * KOLEKSI ILUSTRASI SVG RAMAH ANAK UNTUK CERITA BERGAMBAR (14 BUKU)
          */
         const storyIllustrations = {
             kura1: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
@@ -1297,6 +1293,133 @@
                 <circle cx="140" cy="96" r="11" fill="#22C55E"/>
                 <text x="175" y="75" font-size="28">😊</text>
             </svg>`,
+            // Ilustrasi Baru 1: Semut & Belalang
+            semut1: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#FEF3C7"/>
+                <circle cx="45" cy="40" r="20" fill="#F59E0B"/>
+                <path d="M0 135 Q120 120 240 135 L240 180 L0 180 Z" fill="#84CC16"/>
+                <circle cx="95" cy="126" r="9" fill="#92400E"/>
+                <circle cx="112" cy="126" r="8" fill="#B45309"/>
+                <circle cx="127" cy="123" r="9" fill="#92400E"/>
+                <ellipse cx="110" cy="108" rx="18" ry="9" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                <text x="155" y="85" font-size="26">🌾</text>
+            </svg>`,
+            semut2: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#E0F2FE"/>
+                <path d="M0 135 L240 135 L240 180 L0 180 Z" fill="#4ADE80"/>
+                <ellipse cx="125" cy="120" rx="22" ry="11" fill="#16A34A"/>
+                <circle cx="148" cy="112" r="10" fill="#22C55E"/>
+                <text x="65" y="75" font-size="30">🎵</text>
+                <text x="165" y="65" font-size="24">🎶</text>
+            </svg>`,
+            semut3: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#CBD5E1"/>
+                <path d="M0 135 L240 135 L240 180 L0 180 Z" fill="#64748B"/>
+                <path d="M60 135 C60 85, 180 85, 180 135 Z" fill="#92400E"/>
+                <circle cx="120" cy="118" r="14" fill="#FEF3C7"/>
+                <text x="45" y="55" font-size="26">🌧️</text>
+                <text x="165" y="55" font-size="26">🤝</text>
+            </svg>`,
+            // Ilustrasi Baru 2: Petualangan Perahu Kertas
+            perahu1: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#BAE6FD"/>
+                <path d="M0 120 Q60 110 120 120 T240 120 L240 180 L0 180 Z" fill="#0284C7"/>
+                <polygon points="75,115 165,115 148,132 92,132" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                <polygon points="120,75 95,115 145,115" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+                <circle cx="190" cy="40" r="18" fill="#FDE047"/>
+            </svg>`,
+            perahu2: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#E0F2FE"/>
+                <path d="M0 125 Q60 115 120 125 T240 125 L240 180 L0 180 Z" fill="#0EA5E9"/>
+                <polygon points="85,118 155,118 142,132 98,132" fill="#FFFFFF"/>
+                <polygon points="120,85 100,118 140,118" fill="#F1F5F9"/>
+                <text x="45" y="155" font-size="24">🐟</text>
+                <text x="165" y="158" font-size="24">🦆</text>
+            </svg>`,
+            perahu3: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#DCFCE7"/>
+                <path d="M0 130 L240 130 L240 180 L0 180 Z" fill="#22C55E"/>
+                <path d="M0 120 L110 120 L110 180 L0 180 Z" fill="#38BDF8"/>
+                <polygon points="65,115 125,115 115,128 75,128" fill="#FFFFFF"/>
+                <text x="145" y="95" font-size="34">👧</text>
+                <text x="175" y="65" font-size="24">✨</text>
+            </svg>`,
+            // Ilustrasi Baru 3: Sahabat Pohon Beringin
+            pohon1: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#ECFDF5"/>
+                <path d="M0 140 L240 140 L240 180 L0 180 Z" fill="#4ADE80"/>
+                <rect x="105" y="75" width="30" height="65" fill="#78350F"/>
+                <circle cx="120" cy="60" r="45" fill="#15803D"/>
+                <circle cx="85" cy="72" r="30" fill="#16A34A"/>
+                <circle cx="155" cy="72" r="30" fill="#16A34A"/>
+            </svg>`,
+            pohon2: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#FEF9C3"/>
+                <path d="M0 140 L240 140 L240 180 L0 180 Z" fill="#84CC16"/>
+                <rect x="108" y="80" width="24" height="60" fill="#78350F"/>
+                <circle cx="120" cy="65" r="40" fill="#16A34A"/>
+                <text x="50" y="128" font-size="28">👦</text>
+                <text x="155" y="128" font-size="28">👧</text>
+                <text x="105" y="45" font-size="22">🐦</text>
+            </svg>`,
+            pohon3: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#E0F2FE"/>
+                <path d="M0 140 L240 140 L240 180 L0 180 Z" fill="#22C55E"/>
+                <rect x="108" y="80" width="24" height="60" fill="#78350F"/>
+                <circle cx="120" cy="65" r="42" fill="#15803D"/>
+                <text x="55" y="125" font-size="26">🌱</text>
+                <text x="160" y="125" font-size="26">🌱</text>
+                <text x="105" y="120" font-size="28">💚</text>
+            </svg>`,
+            // Ilustrasi Baru 4: Bintang Kecil di Langit Malam
+            bintang1: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#1E1B4B"/>
+                <circle cx="185" cy="45" r="22" fill="#FEF08A"/>
+                <circle cx="195" cy="38" r="18" fill="#1E1B4B"/>
+                <text x="105" y="95" font-size="38">⭐</text>
+                <circle cx="55" cy="50" r="3" fill="#FFFFFF"/>
+                <circle cx="80" cy="130" r="3" fill="#FFFFFF"/>
+                <circle cx="160" cy="120" r="3" fill="#FFFFFF"/>
+            </svg>`,
+            bintang2: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#312E81"/>
+                <path d="M0 135 Q120 115 240 135 L240 180 L0 180 Z" fill="#0F172A"/>
+                <text x="65" y="75" font-size="28">⭐</text>
+                <text x="115" y="60" font-size="28">🌟</text>
+                <text x="160" y="80" font-size="28">⭐</text>
+                <text x="105" y="155" font-size="24">🦉</text>
+            </svg>`,
+            bintang3: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#1E293B"/>
+                <path d="M0 135 L240 135 L240 180 L0 180 Z" fill="#1E3A8A"/>
+                <polygon points="80,130 155,130 140,145 95,145" fill="#92400E"/>
+                <text x="105" y="60" font-size="36">🌟</text>
+                <text x="105" y="122" font-size="24">⛵</text>
+            </svg>`,
+            // Ilustrasi Baru 5: Pasar Tradisional Pagi Hari
+            pasar1: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#FFEDD5"/>
+                <path d="M0 135 L240 135 L240 180 L0 180 Z" fill="#FDBA74"/>
+                <rect x="45" y="65" width="150" height="70" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"/>
+                <polygon points="35,65 120,30 205,65" fill="#F97316"/>
+                <text x="70" y="110" font-size="26">🍌</text>
+                <text x="110" y="110" font-size="26">🍍</text>
+                <text x="148" y="110" font-size="26">🥭</text>
+            </svg>`,
+            pasar2: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#FEF3C7"/>
+                <path d="M0 135 L240 135 L240 180 L0 180 Z" fill="#FDE68A"/>
+                <text x="65" y="115" font-size="40">👩</text>
+                <text x="135" y="115" font-size="36">👦</text>
+                <text x="105" y="70" font-size="26">🧺</text>
+            </svg>`,
+            pasar3: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
+                <rect width="240" height="180" rx="16" fill="#DCFCE7"/>
+                <path d="M0 135 L240 135 L240 180 L0 180 Z" fill="#86EFAC"/>
+                <text x="75" y="110" font-size="34">🛍️</text>
+                <text x="130" y="110" font-size="34">😊</text>
+                <text x="105" y="60" font-size="24">♻️</text>
+            </svg>`,
             cerpen: `<svg viewBox="0 0 240 180" class="w-full h-44 drop-shadow">
                 <rect width="240" height="180" rx="16" fill="#F3E8FF"/>
                 <rect x="45" y="35" width="150" height="110" rx="12" fill="#FFFFFF" stroke="#A855F7" stroke-width="3"/>
@@ -1310,9 +1433,10 @@
         };
 
         /**
-         * DATA PUSTAKA LITERASI (CERITA BERGAMBAR & CERITA PENDEK)
+         * DATA PUSTAKA LITERASI (14 BUKU: 7 CERITA BERGAMBAR & 7 CERITA PENDEK)
          */
         const libraryStories = [
+            // --- 7 CERITA BERGAMBAR ---
             {
                 id: "kiko-kura",
                 type: "bergambar",
@@ -1386,6 +1510,178 @@
                 }
             },
             {
+                id: "semut-belalang",
+                type: "bergambar",
+                badge: "🎨 Cerita Bergambar",
+                levelLabel: "Jenjang: Pembaca Awal (Kelas 4)",
+                title: "Semut Pekerja dan Belalang Penyanyi",
+                coverEmoji: "🐜",
+                description: "Kisah persahabatan antara kawanan semut yang rajin menabung makanan dan belalang yang suka bernyanyi.",
+                moral: "Bekerja keras mempersiapkan masa depan lebih baik daripada bermalas-malasan.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.semut1,
+                        text: "Pa|da mu|sim ke|ma|rau yang ce|rah, ka|wa|nan se|mut ra|jin me|ngum|pul|kan bu|tir|an gan|dum. Me|re|ka me|nyim|pan ma|kan|an i|tu di da|lam sa|rang di ba|wah ta|nah."
+                    },
+                    {
+                        illustration: storyIllustrations.semut2,
+                        text: "Se|men|ta|ra i|tu, Be|la|lang ha|nya ber|nya|nyi dan ber|ma|in mu|sik se|pan|jang ha|ri. I|a ti|dak mau mem|ban|tu se|mut ka|re|na me|ra|sa mu|sim hu|jan ma|sih la|ma."
+                    },
+                    {
+                        illustration: storyIllustrations.semut3,
+                        text: "Ke|ti|ka mu|sim hu|jan ti|ba, Be|la|lang ke|la|par|an dan ke|di|ngin|an. Se|mut yang ba|ik ha|ti mem|ba|gi ma|kan|an|nya ke|pa|da Be|la|lang, dan Be|la|lang ber|jan|ji a|kan ra|jin be|ker|ja."
+                    }
+                ],
+                quiz: {
+                    question: "Mengapa kawanan semut rajin mengumpulkan gandum pada musim kemarau?",
+                    options: [
+                        "Untuk dijual ke pasar hewan",
+                        "Sebagai persediaan makanan saat musim hujan tiba",
+                        "Untuk diberikan kepada burung elang",
+                        "Karena semut suka bermain dengan gandum"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "perahu-kertas",
+                type: "bergambar",
+                badge: "🎨 Cerita Bergambar",
+                levelLabel: "Jenjang: Pembaca Transisi",
+                title: "Petualangan Perahu Kertas Dita",
+                coverEmoji: "⛵",
+                description: "Setelah hujan reda, Dita menghanyutkan perahu kertas putihnya di aliran sungai kecil yang jernih.",
+                moral: "Menjaga kebersihan sungai membuat air tetap jernih dan nyaman bagi semua makhluk hidup.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.perahu1,
+                        text: "Se|te|lah hu|jan pa|gi re|da, Di|ta me|li|pat se|lem|bar ker|tas men|ja|di pe|ra|hu ke|cil. I|a me|le|tak|kan pe|ra|hu i|tu di a|lir|an su|ngai de|pan ru|mah|nya."
+                    },
+                    {
+                        illustration: storyIllustrations.perahu2,
+                        text: "Pe|ra|hu ker|tas Di|ta ber|la|yar me|le|wa|ti be|ba|tu|an dan i|kan-i|kan ke|cil yang be|re|nang ri|ang. Air su|ngai tam|pak sa|ngat jer|nih ka|re|na war|ga ti|dak mem|bu|ang sam|pah."
+                    },
+                    {
+                        illustration: storyIllustrations.perahu3,
+                        text: "Di u|jung ta|man de|sa, pe|ra|hu ker|tas i|tu ber|hen|ti di te|pi rum|put hi|jau. Di|ta me|ngam|bil|nya kem|ba|li a|gar ti|dak men|ja|di sam|pah di su|ngai."
+                    }
+                ],
+                quiz: {
+                    question: "Apa yang dilakukan Dita setelah perahu kertasnya berhenti di tepi sungai?",
+                    options: [
+                        "Membiarkannya hanyut ke laut",
+                        "Mengambilnya kembali agar tidak menjadi sampah di sungai",
+                        "Membuat sepuluh perahu lagi dan membuangnya",
+                        "Melempar batu ke arah ikan-ikan kecil"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "sahabat-beringin",
+                type: "bergambar",
+                badge: "🎨 Cerita Bergambar",
+                levelLabel: "Jenjang: Pembaca Transisi",
+                title: "Sahabat Pohon Beringin Tua",
+                coverEmoji: "🌳",
+                description: "Pohon beringin di tengah lapangan desa menjadi tempat berteduh yang sejuk bagi anak-anak dan burung-burung.",
+                moral: "Melestarikan pepohonan berarti menjaga udara bersih dan tempat tinggal bagi satwa.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.pohon1,
+                        text: "Di te|ngah la|pa|ngan de|sa ber|di|ri se|ba|tang po|hon be|ri|ngin yang sa|ngat be|sar dan rin|dang. A|kar|nya ku|at dan da|un|nya le|bat ber|war|na hi|jau tu|a."
+                    },
+                    {
+                        illustration: storyIllustrations.pohon2,
+                        text: "Se|ti|ap si|ang, a|nak-a|nak ber|te|duh di ba|wah po|hon be|ri|ngin sam|bil mem|ba|ca bu|ku. Di a|tas da|han|nya, bu|rung-bu|rung ke|cil ber|ki|cau de|ngan mer|du."
+                    },
+                    {
+                        illustration: storyIllustrations.pohon3,
+                        text: "Un|tuk men|ja|ga ke|les|ta|ri|an a|lam, sis|wa ke|las em|pat me|na|nam bi|bit po|hon ba|ru di se|ki|tar la|pa|ngan. Me|re|ka ber|jan|ji a|kan me|ra|wat|nya."
+                    }
+                ],
+                quiz: {
+                    question: "Apa yang dilakukan anak-anak di bawah pohon beringin pada siang hari?",
+                    options: [
+                        "Menebang dahan pohon",
+                        "Berteduh sambil membaca buku",
+                        "Menangkap burung yang berkicau",
+                        "Membakar daun-daun kering"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "bintang-malam",
+                type: "bergambar",
+                badge: "🎨 Cerita Bergambar",
+                levelLabel: "Jenjang: Pembaca Awal (Kelas 4)",
+                title: "Bintang Kecil yang Suka Membantu",
+                coverEmoji: "🌟",
+                description: "Sebuah bintang kecil di langit malam merasa dirinya terlalu mungil, hingga ia menemukan tugas mulia.",
+                moral: "Sekecil apa pun kebaikan yang kita lakukan akan sangat berarti bagi orang lain.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.bintang1,
+                        text: "Di la|ngit ma|lam yang ge|lap, a|da se|bu|ah bin|tang ke|cil ber|na|ma Bi|ma. I|a me|ra|sa se|dih ka|re|na ca|ha|ya|nya ti|dak se|te|rang bu|lan pur|na|ma."
+                    },
+                    {
+                        illustration: storyIllustrations.bintang2,
+                        text: "Bu|lan pur|na|ma ber|ka|ta de|ngan lem|but bah|wa se|ti|ap bin|tang me|mi|li|ki ca|ha|ya yang in|dah. Ji|ka ber|sa|ma-sa|ma, me|re|ka me|ne|ra|ngi la|ngit ma|lam."
+                    },
+                    {
+                        illustration: storyIllustrations.bintang3,
+                        text: "Ma|lam i|tu, ca|ha|ya Bi|ma mem|ban|tu se|o|rang ne|la|yan me|ne|mu|kan a|rah pu|lang ke der|ma|ga. Bi|ma pun ter|se|nyum ba|ha|gi|a."
+                    }
+                ],
+                quiz: {
+                    question: "Siapa yang terbantu oleh cahaya Bima si bintang kecil?",
+                    options: [
+                        "Seorang petani di sawah",
+                        "Seorang nelayan yang mencari arah pulang ke dermaga",
+                        "Seorang masinis kereta api",
+                        "Seorang pendaki di puncak gunung"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "pasar-pagi",
+                type: "bergambar",
+                badge: "🎨 Cerita Bergambar",
+                levelLabel: "Jenjang: Pembaca Transisi",
+                title: "Belanja Ramah Lingkungan di Pasar Pagi",
+                coverEmoji: "🧺",
+                description: "Bima menemani Ibu berbelanja buah dan sayur di pasar tradisional dengan membawa keranjang anyaman sendiri.",
+                moral: "Membawa tas belanja sendiri membantu mengurangi sampah plastik di lingkungan kita.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.pasar1,
+                        text: "Pa|da ha|ri Sab|tu pa|gi, Bi|ma me|ne|ma|ni I|bu ber|be|lan|ja ke pa|sar tra|di|si|o|nal. Di sa|na ter|da|pat ba|nyak pe|da|gang bu|ah dan sa|yur se|gar."
+                    },
+                    {
+                        illustration: storyIllustrations.pasar2,
+                        text: "I|bu mem|be|li pi|sang, mang|ga, dan sa|yur ba|yam de|ngan ba|ha|sa yang san|tun. Bi|ma mem|ban|tu mem|ba|wa ke|ran|jang a|nyam|an da|ri ru|mah."
+                    },
+                    {
+                        illustration: storyIllustrations.pasar3,
+                        text: "Ka|re|na mem|ba|wa ke|ran|jang sen|di|ri, I|bu dan Bi|ma ti|dak mem|bu|tuh|kan kan|tong plas|tik. Me|re|ka pu|lang de|ngan ha|ti se|nang."
+                    }
+                ],
+                quiz: {
+                    question: "Mengapa Ibu dan Bima tidak membutuhkan kantong plastik saat berbelanja?",
+                    options: [
+                        "Karena mereka tidak jadi membeli apa-apa",
+                        "Karena mereka membawa keranjang anyaman sendiri dari rumah",
+                        "Karena pedagang pasar kehabisan kantong plastik",
+                        "Karena belanjaan mereka diantar menggunakan mobil"
+                    ],
+                    answer: 1
+                }
+            },
+
+            // --- 7 CERITA PENDEK LITERASI ---
+            {
                 id: "cerpen-perpustakaan",
                 type: "cerpen",
                 badge: "📝 Cerita Pendek",
@@ -1443,6 +1739,156 @@
                         "Kaleng bekas biskuit"
                     ],
                     answer: 2
+                }
+            },
+            {
+                id: "cerpen-dompet",
+                type: "cerpen",
+                badge: "📝 Cerita Pendek",
+                levelLabel: "Jenjang: Membaca Lancar",
+                title: "Dompet yang Tertinggal di Halte",
+                coverEmoji: "👛",
+                description: "Nadia menemukan sebuah dompet kulit berwarna cokelat saat menunggu jemputan pulang sekolah.",
+                moral: "Kejujuran adalah perhiasan diri yang paling berharga dan selalu membawa kepercayaan.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "So|re i|tu, Na|di|a me|nung|gu A|yah di hal|te de|pan se|ko|lah. Di bang|ku hal|te, i|a me|li|hat se|bu|ah dom|pet ku|lit ber|war|na co|ke|lat yang ter|ting|gal. Na|di|a ti|dak mem|bu|ka i|si dom|pet i|tu sen|di|ri|an."
+                    },
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Ke|ti|ka A|yah ti|ba, Na|di|a me|nye|rah|kan dom|pet ter|se|but ke|pa|da pe|tu|gas ke|a|man|an se|ko|lah. Ti|dak la|ma ke|mu|di|an, pe|mi|lik dom|pet da|tang dan me|ngu|cap|kan te|ri|ma ka|sih a|tas ke|ju|jur|an Na|di|a."
+                    }
+                ],
+                quiz: {
+                    question: "Kepada siapa Nadia menyerahkan dompet yang ditemukannya?",
+                    options: [
+                        "Kepada pedagang asongan di jalan",
+                        "Kepada petugas keamanan sekolah",
+                        "Disimpan di dalam tas sekolahnya",
+                        "Diberikan kepada teman sekelasnya"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "cerpen-angklung",
+                type: "cerpen",
+                badge: "📝 Cerita Pendek",
+                levelLabel: "Jenjang: Membaca Lancar",
+                title: "Harmoni Musik Angklung Kelas Empat",
+                coverEmoji: "🎶",
+                description: "Siswa kelas empat berlatih memainkan alat musik tradisional angklung untuk pentas seni sekolah.",
+                moral: "Kerja sama dan kekompakan kelompok akan menghasilkan karya yang indah.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Da|lam pe|la|jar|an se|ni bu|da|ya, sis|wa ke|las em|pat ber|la|tih me|ma|in|kan a|lat mu|sik ang|klung. Se|ti|ap sis|wa me|me|gang sa|tu a|ng|klung de|ngan na|da yang ber|be|da-be|da. A|wal|nya, bu|nyi yang ter|de|ngar ma|sih be|lum te|ra|tur."
+                    },
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "I|bu Gu|ru mem|bim|bing sis|wa un|tuk sa|ling men|de|ngar|kan dan meng|i|ku|ti i|sya|rat ta|ngan. Se|te|lah ber|la|tih de|ngan kom|pak, a|lun|an la|gu da|e|rah ter|de|ngar sa|ngat mer|du dan mem|bu|at se|mu|a ber|te|puk ta|ngan."
+                    }
+                ],
+                quiz: {
+                    question: "Apa kunci keberhasilan siswa kelas empat memainkan lagu dengan angklung?",
+                    options: [
+                        "Menggoyangkan angklung sekeras mungkin",
+                        "Saling mendengarkan, kompak, dan mengikuti isyarat guru",
+                        "Bermain sendiri-sendiri tanpa melihat teman",
+                        "Memilih nada yang paling tinggi saja"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "cerpen-sepeda",
+                type: "cerpen",
+                badge: "📝 Cerita Pendek",
+                levelLabel: "Jenjang: Membaca Lancar",
+                title: "Belajar Mengayuh Sepeda Roda Dua",
+                coverEmoji: "🚲",
+                description: "Reno sempat takut terjatuh saat belajar naik sepeda roda dua, namun dorongan Kakak membuatnya berani.",
+                moral: "Rasa takut dapat dikalahkan dengan keberanian dan latihan yang pantang menyerah.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Pa|da ha|ri Ming|gu pa|gi, Re|no ber|la|tih meng|a|yuh se|pe|da ro|da du|a di ta|man ko|ta. Pa|da per|co|ba|an per|ta|ma, Re|no ke|hi|la|ngan ke|se|im|ba|ngan dan ter|ja|tuh di a|tas rum|put. Lu|tut|nya te|ra|sa se|di|kit pe|rih."
+                    },
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Ka|kak me|nghi|bur Re|no dan me|me|gang|i ba|gi|an be|la|kang sa|del se|pe|da. Re|no kem|ba|li ber|a|ni me|man|dang lu|rus ke de|pan dan meng|a|yuh pe|dal de|ngan te|nang. A|khir|nya, Re|no ber|ha|sil ber|se|pe|da sen|di|ri!"
+                    }
+                ],
+                quiz: {
+                    question: "Apa yang dilakukan Reno agar berhasil menjaga keseimbangan saat bersepeda?",
+                    options: [
+                        "Menutup mata saat mengayuh pedal",
+                        "Memandang lurus ke depan dan mengayuh pedal dengan tenang",
+                        "Melihat ke arah roda depan terus-menerus",
+                        "Berhenti berlatih dan pulang ke rumah"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "cerpen-jam-dinding",
+                type: "cerpen",
+                badge: "📝 Cerita Pendek",
+                levelLabel: "Jenjang: Membaca Lancar",
+                title: "Rahasia Disiplin Waktu Milik Tari",
+                coverEmoji: "⏰",
+                description: "Tari membuat jadwal harian berwarna-warni di kamar agar tidak pernah terlambat bangun dan belajar.",
+                moral: "Mengatur waktu dengan disiplin membuat semua kegiatan selesai tepat waktu tanpa terburu-buru.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Da|hu|lu Ta|ri se|ring ter|bu|ru-bu|ru sa|at be|rang|kat ke se|ko|lah ka|re|na ba|ngun ke|si|ang|an. A|yah ke|mu|di|an me|nga|jak Ta|ri mem|bu|at jad|wal ha|ri|an di ker|tas kar|ton yang di|tem|pel di din|ding ka|mar."
+                    },
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Se|ka|rang, Ta|ri se|la|lu me|nyi|ap|kan bu|ku pe|la|ja|ran pa|da ma|lam ha|ri dan ti|dur pu|kul sem|bi|lan ma|lam. Pa|gi ha|ri|nya, Ta|ri ba|ngun de|ngan se|gar dan ti|ba di se|ko|lah le|bih a|wal."
+                    }
+                ],
+                quiz: {
+                    question: "Kapan Tari menyiapkan buku pelajarannya agar pagi hari tidak terburu-buru?",
+                    options: [
+                        "Sesaat sebelum bel sekolah berbunyi",
+                        "Pada malam hari sebelum tidur",
+                        "Saat jam istirahat di sekolah",
+                        "Pada hari Minggu sore saja"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: "cerpen-surat-nenek",
+                type: "cerpen",
+                badge: "📝 Cerita Pendek",
+                levelLabel: "Jenjang: Membaca Lancar",
+                title: "Sepucuk Surat untuk Kakek di Kampung",
+                coverEmoji: "✉️",
+                description: "Galih belajar menulis surat dengan bahasa Indonesia yang santun untuk menceritakan pengalamannya di kelas empat.",
+                moral: "Menjaga komunikasi dan perhatian kepada keluarga mempererat kasih sayang.",
+                pages: [
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Ga|lih sa|ngat me|rin|du|kan Ka|kek dan Ne|nek yang ting|gal di kam|pung ha|la|man. Pa|da a|khir pe|kan, Ga|lih me|ngam|bil ker|tas su|rat dan me|nu|lis ka|bar ten|tang ke|gi|at|an be|la|jar|nya di ke|las em|pat de|ngan tu|lis|an yang ra|pi."
+                    },
+                    {
+                        illustration: storyIllustrations.cerpen,
+                        text: "Ga|lih me|ma|suk|kan su|rat i|tu ke da|lam am|plop ber|pe|rang|ko dan me|ngi|rim|nya ke kan|tor pos ber|sa|ma I|bu. Se|ming|gu ke|mu|di|an, Ka|kek me|ne|le|pon dan ber|ce|ri|ta bah|wa i|a sa|ngat se|nang mem|ba|ca su|rat Ga|lih."
+                    }
+                ],
+                quiz: {
+                    question: "Di mana Galih mengirimkan surat untuk Kakek dan Neneknya?",
+                    options: [
+                        "Di perpustakaan sekolah",
+                        "Di kantor pos bersama Ibu",
+                        "Di stasiun kereta api",
+                        "Di pasar tradisional"
+                    ],
+                    answer: 1
                 }
             }
         ];
@@ -2735,7 +3181,7 @@
         }
 
         // ==========================================
-        // LOGIKA PUSTAKA CERITA BERGAMBAR & CERPEN
+        // LOGIKA PUSTAKA CERITA BERGAMBAR & CERPEN (14 BUKU)
         // ==========================================
         function openLibrary() {
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -2749,8 +3195,23 @@
         }
 
         function filterStories(category) {
+            const totalAll = libraryStories.length;
+            const totalBergambar = libraryStories.filter(s => s.type === 'bergambar').length;
+            const totalCerpen = libraryStories.filter(s => s.type === 'cerpen').length;
+
+            const badgeTotalEl = document.getElementById('libraryTotalBadge');
+            if (badgeTotalEl) badgeTotalEl.textContent = totalAll;
+
+            const labels = {
+                semua: `Semua Buku (${totalAll})`,
+                bergambar: `🎨 Cerita Bergambar (${totalBergambar})`,
+                cerpen: `📝 Cerita Pendek Literasi (${totalCerpen})`
+            };
+
             ['semua', 'bergambar', 'cerpen'].forEach(cat => {
                 const btn = document.getElementById(`filter-${cat}`);
+                if (!btn) return;
+                btn.textContent = labels[cat];
                 if (cat === category) {
                     btn.className = 'px-5 py-2 rounded-full font-extrabold text-sm bg-purple-600 text-white shadow transition-all';
                 } else {
@@ -2766,11 +3227,13 @@
                 : libraryStories.filter(s => s.type === category);
 
             filtered.forEach(story => {
+                const isDone = extraProgress.storiesCompleted.includes(story.id);
                 const card = document.createElement('div');
-                card.className = 'btn-bounce cursor-pointer bg-white rounded-3xl p-6 border-4 border-purple-200 hover:border-purple-400 shadow-md hover:shadow-xl flex flex-col justify-between gap-4';
+                card.className = 'btn-bounce cursor-pointer bg-white rounded-3xl p-6 border-4 border-purple-200 hover:border-purple-400 shadow-md hover:shadow-xl flex flex-col justify-between gap-4 relative';
                 card.onclick = () => openStoryReader(story.id);
 
                 card.innerHTML = `
+                    ${isDone ? '<span class="absolute -top-3 right-4 bg-emerald-500 text-white text-[11px] font-black px-3 py-1 rounded-full shadow">✅ Sudah Dibaca</span>' : ''}
                     <div class="flex items-start gap-4">
                         <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-4xl shrink-0 border-2 border-purple-200">
                             ${story.coverEmoji}
@@ -2877,36 +3340,36 @@
                         feedbackEl.classList.remove('hidden');
                         if (idx === shuffledStory.answer) {
                             btn.className = 'text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-emerald-900 text-sm flex items-center gap-2.5';
+                            feedbackEl.className = 'mt-2 font-bold text-sm text-emerald-600';
                             feedbackEl.textContent = '🎉 Pintar sekali! Kamu memahami isi cerita ini dengan baik!';
-                            feedbackEl.className = 'mt-2 font-extrabold text-sm text-emerald-600';
                             if (!storyQuizDone) {
                                 addStar(3);
                                 storyQuizDone = true;
-                                if (!extraProgress.storiesCompleted.includes(activeStory.title)) {
-                                    extraProgress.storiesCompleted.push(activeStory.title);
+                                if (!extraProgress.storiesCompleted.includes(activeStory.id)) {
+                                    extraProgress.storiesCompleted.push(activeStory.id);
                                     saveExtraProgress();
                                 }
-                                if (typeof confetti === 'function') {
-                                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
-                                }
+                                if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
                             }
                             optionsContainer.querySelectorAll('button').forEach(b => b.disabled = true);
-                            speakSingleWord('Hebat! Jawabanmu benar.');
+                            speakSingleWord('Pintar sekali! Jawabanmu benar!');
                         } else {
                             btn.className = 'text-left p-3 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-sm flex items-center gap-2.5 opacity-70';
                             btn.disabled = true;
-                            feedbackEl.textContent = '🤔 Coba ingat kembali isi cerita di halaman sebelumnya ya!';
-                            feedbackEl.className = 'mt-2 font-extrabold text-sm text-rose-600';
+                            feedbackEl.className = 'mt-2 font-bold text-sm text-rose-600';
+                            feedbackEl.textContent = '🤔 Belum tepat, coba baca kembali cerita di atas ya!';
                             speakSingleWord('Coba lagi ya.');
                         }
                     };
                     optionsContainer.appendChild(btn);
                 });
 
-                btnNext.innerHTML = 'Selesai Membaca Buku <i class="fa-solid fa-check-circle"></i>';
+                btnNext.innerHTML = 'Selesai Membaca Buku <i class="fa-solid fa-check-circle ml-1"></i>';
+                btnNext.className = 'btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white px-7 py-3.5 rounded-2xl font-black text-base flex items-center gap-2 shadow-lg';
             } else {
                 endingBox.classList.add('hidden');
                 btnNext.innerHTML = 'Halaman Berikutnya <i class="fa-solid fa-arrow-right"></i>';
+                btnNext.className = 'btn-bounce bg-purple-600 hover:bg-purple-700 text-white px-7 py-3.5 rounded-2xl font-black text-base flex items-center gap-2 shadow-lg';
             }
         }
 
@@ -2916,7 +3379,13 @@
                 currentStoryPage++;
                 renderStoryPage();
             } else {
-                if (!storyQuizDone) addStar(2);
+                if (!storyQuizDone) {
+                    addStar(2);
+                    if (!extraProgress.storiesCompleted.includes(activeStory.id)) {
+                        extraProgress.storiesCompleted.push(activeStory.id);
+                        saveExtraProgress();
+                    }
+                }
                 openLibrary();
             }
         }
@@ -2928,26 +3397,41 @@
             }
         }
 
-        function speakStoryPage(rateSpeed) {
-            if (!('speechSynthesis' in window) || !activeStory) return;
+        function speakStoryPage(rate) {
+            if (!activeStory || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
-
-            const pageData = activeStory.pages[currentStoryPage];
-            let textToSpeak = pageData.text.replace(/\|/g, '');
-            if (currentStoryPage === 0) {
-                textToSpeak = activeStory.title + ". " + textToSpeak;
-            }
-
-            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            const cleanText = activeStory.pages[currentStoryPage].text.replace(/\|/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
             utterance.lang = 'id-ID';
-            utterance.rate = rateSpeed;
-            utterance.pitch = 1.05;
+            utterance.rate = rate;
             window.speechSynthesis.speak(utterance);
         }
 
         // ==========================================
         // LOGIKA LATIHAN MEMBACA BERJENJANG
         // ==========================================
+        function hideAllScreens() {
+            ['levelSelectionScreen', 'practiceScreen', 'completionScreen', 'libraryScreen', 'storyReaderScreen', 'writingScreen', 'affixScreen'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+        }
+
+        function openWritingMode() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            hideAllScreens();
+
+            const writingScreen = document.getElementById('writingScreen');
+            writingScreen.classList.remove('hidden');
+            writingScreen.classList.add('flex');
+
+            writingIndex = 0;
+            setWritingStage('tebal');
+        }
+
         function startLevel(level) {
             currentLevel = level;
             currentIndex = 0;
@@ -2964,39 +3448,51 @@
             };
             
             hideAllScreens();
-            document.getElementById('practiceScreen').classList.remove('hidden');
-            document.getElementById('practiceScreen').classList.add('flex');
+
+            const practiceScreen = document.getElementById('practiceScreen');
+            practiceScreen.classList.remove('hidden');
+            practiceScreen.classList.add('flex');
 
             const badge = document.getElementById('levelBadge');
+            const syllableToggle = document.getElementById('syllableToggle');
+
             if (level === 'mudah') {
                 badge.textContent = 'Level 1: Mudah';
                 badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-100 text-emerald-800';
-                document.getElementById('syllableToggle').checked = true;
+                syllableToggle.checked = true;
             } else if (level === 'sedang') {
                 badge.textContent = 'Level 2: Sedang';
                 badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-amber-100 text-amber-800';
-                document.getElementById('syllableToggle').checked = true;
+                syllableToggle.checked = true;
             } else if (level === 'sulit') {
                 badge.textContent = 'Level 3: Sulit';
                 badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-rose-100 text-rose-800';
-                document.getElementById('syllableToggle').checked = false;
-            } else {
+                syllableToggle.checked = false;
+            } else if (level === 'sangat_sulit') {
                 badge.textContent = 'Level 4: Sangat Sulit';
                 badge.className = 'px-3 py-1 rounded-full text-xs font-black uppercase bg-purple-100 text-purple-900';
-                document.getElementById('syllableToggle').checked = false;
+                syllableToggle.checked = false;
             }
 
             renderCurrentItem();
         }
 
+        function backToMenu() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            hideAllScreens();
+            document.getElementById('levelSelectionScreen').classList.remove('hidden');
+            updateHomeLevelIndicators();
+        }
+
         function renderCurrentItem() {
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
             const items = readingData[currentLevel];
             const item = items[currentIndex];
-            const useSyllableColors = document.getElementById('syllableToggle').checked;
-
-            sessionStats.itemStartTime = Date.now();
+            const useSyllables = document.getElementById('syllableToggle').checked;
+            quizAnswered = false;
             sessionStats.hadWrongAttemptOnCurrent = false;
+            sessionStats.itemStartTime = Date.now();
 
             document.getElementById('progressText').textContent = `Bacaan ${currentIndex + 1} / ${items.length}`;
             document.getElementById('itemEmoji').textContent = item.emoji;
@@ -3013,28 +3509,27 @@
             displayEl.innerHTML = '';
 
             if (currentLevel === 'mudah') {
-                displayEl.className = 'w-full my-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-3 text-4xl sm:text-6xl font-black tracking-wide';
+                displayEl.className = 'w-full my-4 flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-4xl sm:text-6xl font-black tracking-wide';
             } else if (currentLevel === 'sedang') {
-                displayEl.className = 'w-full my-4 flex flex-wrap justify-center items-center gap-x-3 gap-y-2 text-2xl sm:text-4xl font-extrabold leading-snug';
+                displayEl.className = 'w-full my-4 flex flex-wrap justify-center items-center gap-x-3 gap-y-2 text-2xl sm:text-4xl font-extrabold leading-relaxed';
             } else if (currentLevel === 'sulit') {
-                displayEl.className = 'w-full my-4 flex flex-wrap justify-start items-center gap-x-2 gap-y-2 text-xl sm:text-2xl font-bold leading-relaxed text-left bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200';
+                displayEl.className = 'w-full my-3 flex flex-wrap justify-start items-center gap-x-2.5 gap-y-2 text-xl sm:text-2xl font-bold leading-relaxed text-left bg-sky-50/70 p-5 sm:p-6 rounded-2xl border-2 border-sky-100';
             } else {
-                displayEl.className = 'w-full my-4 flex flex-col gap-4 text-lg sm:text-xl font-bold leading-relaxed text-left bg-purple-50/40 p-5 sm:p-6 rounded-2xl border-2 border-purple-200';
+                displayEl.className = 'w-full my-3 flex flex-col gap-3 text-lg sm:text-xl font-bold leading-relaxed text-left bg-purple-50/50 p-5 sm:p-6 rounded-2xl border-2 border-purple-200';
             }
 
             const paragraphs = item.text.split('\n\n');
             paragraphs.forEach(paraText => {
-                const containerTarget = paragraphs.length > 1 ? document.createElement('p') : displayEl;
-                if (paragraphs.length > 1) {
-                    containerTarget.className = 'flex flex-wrap items-center gap-x-1.5 gap-y-1.5 indent-6';
-                    displayEl.appendChild(containerTarget);
+                const targetContainer = (currentLevel === 'sangat_sulit') ? document.createElement('p') : displayEl;
+                if (currentLevel === 'sangat_sulit') {
+                    targetContainer.className = 'flex flex-wrap items-center gap-x-2 gap-y-1.5 indent-6';
                 }
 
                 const words = paraText.split(' ');
                 words.forEach(word => {
                     const wordSpan = document.createElement('span');
-                    wordSpan.className = 'inline-block cursor-pointer hover:bg-sky-100 rounded-lg px-1 transition-colors';
-                    wordSpan.title = 'Klik kata ini untuk mendengar suaranya';
+                    wordSpan.className = 'inline-block cursor-pointer hover:bg-amber-100 active:bg-amber-200 rounded-xl px-1.5 py-0.5 transition-colors';
+                    wordSpan.title = 'Ketuk untuk mendengar kata ini';
                     
                     const cleanWord = word.replace(/\|/g, '');
                     wordSpan.onclick = () => {
@@ -3042,7 +3537,7 @@
                         speakSingleWord(cleanWord);
                     };
 
-                    if (useSyllableColors) {
+                    if (useSyllables) {
                         const syllables = word.split('|');
                         syllables.forEach((syl, idx) => {
                             const sylSpan = document.createElement('span');
@@ -3054,114 +3549,109 @@
                         wordSpan.textContent = cleanWord;
                         wordSpan.classList.add('text-slate-800');
                     }
-
-                    containerTarget.appendChild(wordSpan);
+                    targetContainer.appendChild(wordSpan);
                 });
+
+                if (currentLevel === 'sangat_sulit') {
+                    displayEl.appendChild(targetContainer);
+                }
             });
 
             const quizContainer = document.getElementById('quizContainer');
-            const quizOptionsEl = document.getElementById('quizOptions');
-            const quizFeedbackEl = document.getElementById('quizFeedback');
-            const btnNext = document.getElementById('btnNext');
+            const feedbackEl = document.getElementById('quizFeedback');
+            feedbackEl.classList.add('hidden');
+            
+            quizContainer.classList.remove('hidden');
+            document.getElementById('quizQuestion').textContent = item.quiz.question;
+            const optionsEl = document.getElementById('quizOptions');
+            optionsEl.innerHTML = '';
 
-            quizFeedbackEl.classList.add('hidden');
-            quizOptionsEl.innerHTML = '';
+            const shuffledQuiz = getShuffledQuizOptions(item.quiz.options, item.quiz.answer);
+            const optionLetters = ['A', 'B', 'C', 'D'];
 
-            if (item.quiz) {
-                quizAnswered = false;
-                quizContainer.classList.remove('hidden');
-                document.getElementById('quizQuestion').textContent = item.quiz.question;
+            shuffledQuiz.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-bounce text-left p-3.5 rounded-xl border-2 border-indigo-200 bg-white hover:bg-indigo-100 font-bold text-slate-800 text-sm sm:text-base flex items-center gap-3 shadow-sm';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-sm shrink-0">${optionLetters[idx]}</span> <span>${opt}</span>`;
                 
-                btnNext.disabled = true;
-                btnNext.classList.add('opacity-50', 'cursor-not-allowed');
-                btnNext.innerHTML = 'Jawab Dulu Ya <i class="fa-solid fa-lock"></i>';
-
-                const shuffledQuiz = getShuffledQuizOptions(item.quiz.options, item.quiz.answer);
-                const optionLetters = ['A', 'B', 'C', 'D'];
-
-                shuffledQuiz.options.forEach((optText, index) => {
-                    const btn = document.createElement('button');
-                    btn.className = 'btn-bounce text-left p-3.5 rounded-xl border-2 border-indigo-200 bg-white hover:bg-indigo-100 font-bold text-slate-800 text-base transition-all flex items-center gap-3';
-                    btn.innerHTML = `<span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-sm shrink-0">${optionLetters[index]}</span> <span>${optText}</span>`;
-                    
-                    btn.onclick = () => checkAnswer(index, shuffledQuiz.answer, btn);
-                    quizOptionsEl.appendChild(btn);
-                });
-            } else {
-                quizAnswered = true;
-                quizContainer.classList.add('hidden');
-                unlockNextButton();
-            }
+                btn.onclick = () => {
+                    feedbackEl.classList.remove('hidden');
+                    if (idx === shuffledQuiz.answer) {
+                        btn.className = 'text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-emerald-900 text-sm sm:text-base flex items-center gap-3';
+                        feedbackEl.className = 'mt-3 font-extrabold text-sm text-emerald-600';
+                        feedbackEl.textContent = '🎉 Hebat! Jawabanmu tepat sekali!';
+                        if (!quizAnswered) {
+                            addStar(2);
+                            quizAnswered = true;
+                            if (!sessionStats.hadWrongAttemptOnCurrent) {
+                                sessionStats.firstTryCorrect++;
+                            }
+                            if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 50, origin: { y: 0.7 } });
+                        }
+                        Array.from(optionsEl.children).forEach(b => b.disabled = true);
+                        speakSingleWord('Hebat! Jawabanmu benar!');
+                    } else {
+                        btn.className = 'text-left p-3.5 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-sm sm:text-base flex items-center gap-3 opacity-70';
+                        btn.disabled = true;
+                        sessionStats.hadWrongAttemptOnCurrent = true;
+                        const itemLabel = item.title ? item.title : item.text.replace(/\|/g, '');
+                        if (!sessionStats.weakItems.includes(itemLabel)) {
+                            sessionStats.weakItems.push(itemLabel);
+                        }
+                        feedbackEl.className = 'mt-3 font-extrabold text-sm text-rose-600';
+                        feedbackEl.textContent = '🤔 Belum tepat, coba baca kembali dengan teliti ya!';
+                        speakSingleWord('Coba lagi ya.');
+                    }
+                };
+                optionsEl.appendChild(btn);
+            });
 
             document.getElementById('btnPrev').disabled = currentIndex === 0;
-        }
-
-        function checkAnswer(selectedIndex, correctIndex, btnElement) {
-            const feedbackEl = document.getElementById('quizFeedback');
-            feedbackEl.classList.remove('hidden');
-
-            if (selectedIndex === correctIndex) {
-                const praiseList = [
-                    "🎉🌟 Hebat sekali! Kamu membacanya dengan sangat teliti!",
-                    "🚀👏 Keren banget! Jawabanmu tepat, terus pertahankan semangatmu!",
-                    "🏆✨ Pintar! Kamu makin lancar membaca dan memahami isi cerita!",
-                    "🥳🌈 Luar biasa! Satu bintang lagi untuk anak hebat kelas 4!"
-                ];
-                const randomPraise = praiseList[Math.floor(Math.random() * praiseList.length)];
-                btnElement.className = 'text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-emerald-900 text-base flex items-center gap-3';
-                feedbackEl.textContent = randomPraise;
-                feedbackEl.className = 'mt-3 font-extrabold text-sm text-emerald-600';
-                rotateMotivation(false);
-                
-                if (!quizAnswered) {
-                    addStar(1);
-                    quizAnswered = true;
-                    if (!sessionStats.hadWrongAttemptOnCurrent) {
-                        sessionStats.firstTryCorrect++;
-                    }
-                    const elapsedSec = Math.max(2, Math.round((Date.now() - sessionStats.itemStartTime) / 1000));
-                    sessionStats.totalReadingSeconds += elapsedSec;
-                }
-                
-                const allBtns = document.getElementById('quizOptions').querySelectorAll('button');
-                allBtns.forEach(b => b.disabled = true);
-
-                unlockNextButton();
-                speakSingleWord('Hebat! Jawabanmu benar.');
-            } else {
-                sessionStats.hadWrongAttemptOnCurrent = true;
-                const currentItem = readingData[currentLevel][currentIndex];
-                const itemLabel = currentItem.title || currentItem.text.replace(/\|/g, '').slice(0, 35);
-                if (!sessionStats.weakItems.includes(itemLabel)) {
-                    sessionStats.weakItems.push(itemLabel);
-                }
-                btnElement.className = 'text-left p-3.5 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-base flex items-center gap-3 opacity-75';
-                btnElement.disabled = true;
-                feedbackEl.textContent = '🤔 Belum tepat, coba baca lagi dengan teliti ya!';
-                feedbackEl.className = 'mt-3 font-extrabold text-sm text-rose-600';
-                speakSingleWord('Belum tepat, coba lagi ya.');
-            }
-        }
-
-        function unlockNextButton() {
             const btnNext = document.getElementById('btnNext');
-            const items = readingData[currentLevel];
-            btnNext.disabled = false;
-            btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
             if (currentIndex === items.length - 1) {
-                btnNext.innerHTML = 'Lihat Hasil Evaluasi <i class="fa-solid fa-trophy"></i>';
+                btnNext.innerHTML = 'Selesai Level <i class="fa-solid fa-flag-checkered ml-1"></i>';
+                btnNext.className = 'btn-bounce bg-emerald-500 hover:bg-emerald-600 text-white px-6 sm:px-8 py-3.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2 shadow-lg';
             } else {
-                btnNext.innerHTML = 'Bacaan Berikutnya <i class="fa-solid fa-arrow-right"></i>';
+                btnNext.innerHTML = 'Lanjut <i class="fa-solid fa-arrow-right"></i>';
+                btnNext.className = 'btn-bounce bg-sky-500 hover:bg-sky-600 text-white px-6 sm:px-8 py-3.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2 shadow-lg';
             }
+        }
+
+        function speakText(rate) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            sessionStats.audioHelpClicks++;
+            const item = readingData[currentLevel][currentIndex];
+            const cleanText = item.text.replace(/\|/g, '').replace(/\n\n/g, '. ');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'id-ID';
+            utterance.rate = rate;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakSingleWord(word) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const cleanWord = word.replace(/[.,!?]/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanWord);
+            utterance.lang = 'id-ID';
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
         }
 
         function nextItem() {
+            const elapsedSec = Math.max(1, Math.round((Date.now() - sessionStats.itemStartTime) / 1000));
+            sessionStats.totalReadingSeconds += elapsedSec;
+
             const items = readingData[currentLevel];
+            if (!quizAnswered) {
+                addStar(1);
+            }
             if (currentIndex < items.length - 1) {
                 currentIndex++;
                 renderCurrentItem();
             } else {
-                showCompletionScreen();
+                showCompletion();
             }
         }
 
@@ -3172,187 +3662,142 @@
             }
         }
 
-        function openWritingMode() {
+        function addStar(amount) {
+            stars += amount;
+            localStorage.setItem('jagoMembacaStars', stars);
+            const starEl = document.getElementById('starCount');
+            starEl.textContent = stars;
+            starEl.classList.add('scale-125', 'text-amber-600');
+            setTimeout(() => starEl.classList.remove('scale-125', 'text-amber-600'), 300);
+        }
+
+        function showCompletion() {
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             hideAllScreens();
 
-            const writingScreen = document.getElementById('writingScreen');
-            writingScreen.classList.remove('hidden');
-            writingScreen.classList.add('flex');
+            const compScreen = document.getElementById('completionScreen');
+            compScreen.classList.remove('hidden');
 
-            writingIndex = 0;
-            setWritingStage('tebal');
-        }
-
-        function hideAllScreens() {
-            const screenIds = [
-                'levelSelectionScreen',
-                'practiceScreen',
-                'libraryScreen',
-                'storyReaderScreen',
-                'writingScreen',
-                'affixScreen',
-                'completionScreen'
-            ];
-            screenIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.classList.add('hidden');
-                    el.classList.remove('flex');
-                }
-            });
-        }
-
-        window.addEventListener('resize', () => {
-            const writingScreen = document.getElementById('writingScreen');
-            if (writingScreen && !writingScreen.classList.contains('hidden') && writingStage === 'tebal') {
-                initTracingCanvas();
-            }
-        });
-
-        function toggleDeviceTipModal() {
-            const modal = document.getElementById('deviceTipModal');
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        // ==========================================
-        // LAYAR SELESAI LEVEL & EVALUASI KENAIKAN TINGKAT
-        // ==========================================
-        function showCompletionScreen() {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            
             const accuracy = Math.round((sessionStats.firstTryCorrect / sessionStats.totalItems) * 100);
-            const totalAudioHelp = sessionStats.audioHelpClicks + sessionStats.wordHelpClicks;
             const avgSecondsPerItem = Math.round(sessionStats.totalReadingSeconds / sessionStats.totalItems);
+            const totalAudioClicks = sessionStats.audioHelpClicks + sessionStats.wordHelpClicks;
 
-            const maxIdealTime = currentLevel === 'mudah' ? 12 : (currentLevel === 'sedang' ? 18 : (currentLevel === 'sulit' ? 35 : 55));
-            const isAccuracyPass = accuracy >= 80;
-            const isIndependentPass = totalAudioHelp <= Math.floor(sessionStats.totalItems * 0.5);
-            const isSpeedPass = avgSecondsPerItem <= maxIdealTime;
-
-            const isLevelPassed = isAccuracyPass && isIndependentPass;
-
-            levelProgress[currentLevel].attempts += 1;
-            levelProgress[currentLevel].lastAccuracy = accuracy;
-            levelProgress[currentLevel].lastSpeed = isSpeedPass ? 'Lancar' : 'Masih Mengeja';
-            levelProgress[currentLevel].lastIndependence = isIndependentPass ? 'Mandiri' : 'Perlu Bantuan Suara';
-            levelProgress[currentLevel].weakTopics = [...sessionStats.weakItems];
-            if (accuracy > levelProgress[currentLevel].bestAccuracy) {
-                levelProgress[currentLevel].bestAccuracy = accuracy;
+            let independenceLabel = 'Sangat Mandiri';
+            let isIndependentEnough = true;
+            if (totalAudioClicks <= 3) {
+                independenceLabel = 'Sangat Mandiri';
+            } else if (totalAudioClicks <= Math.ceil(sessionStats.totalItems * 0.6)) {
+                independenceLabel = 'Cukup Mandiri';
+            } else {
+                independenceLabel = 'Perlu Latihan Mandiri';
+                isIndependentEnough = false;
             }
-            if (isLevelPassed) {
-                levelProgress[currentLevel].passed = true;
+
+            let speedLabel = 'Lancar';
+            if (currentLevel === 'mudah' || currentLevel === 'sedang') {
+                speedLabel = avgSecondsPerItem <= 12 ? 'Lancar' : (avgSecondsPerItem <= 22 ? 'Sedang' : 'Masih Mengeja');
+            } else {
+                speedLabel = avgSecondsPerItem <= 28 ? 'Lancar' : (avgSecondsPerItem <= 45 ? 'Sedang' : 'Masih Mengeja');
             }
+
+            const passedCriteria = accuracy >= 80 && isIndependentEnough;
+
+            const prev = levelProgress[currentLevel];
+            levelProgress[currentLevel] = {
+                passed: prev.passed || passedCriteria,
+                bestAccuracy: Math.max(prev.bestAccuracy, accuracy),
+                lastAccuracy: accuracy,
+                attempts: prev.attempts + 1,
+                lastSpeed: `${speedLabel} (~${avgSecondsPerItem} dtk)`,
+                lastIndependence: `${independenceLabel} (${totalAudioClicks}x suara)`,
+                weakTopics: [...sessionStats.weakItems]
+            };
             localStorage.setItem('jagoMembacaProgress', JSON.stringify(levelProgress));
             updateHomeLevelIndicators();
 
-            document.getElementById('practiceScreen').classList.add('hidden');
-            document.getElementById('practiceScreen').classList.remove('flex');
-            document.getElementById('completionScreen').classList.remove('hidden');
-
             const levelNames = {
-                mudah: 'Level 1: Mudah',
-                sedang: 'Level 2: Sedang',
-                sulit: 'Level 3: Sulit',
-                sangat_sulit: 'Level 4: Sangat Sulit'
+                mudah: 'Level 1: MUDAH',
+                sedang: 'Level 2: SEDANG',
+                sulit: 'Level 3: SULIT',
+                sangat_sulit: 'Level 4: SANGAT SULIT'
             };
+            const nextLevelNames = {
+                mudah: 'Level 2 (SEDANG)',
+                sedang: 'Level 3 (SULIT)',
+                sulit: 'Level 4 (SANGAT SULIT)',
+                sangat_sulit: 'Pustaka Cerita Bergambar'
+            };
+
             document.getElementById('evalLevelBadge').textContent = `Evaluasi ${levelNames[currentLevel]}`;
             document.getElementById('evalAccuracyScore').textContent = `${accuracy}%`;
-            document.getElementById('evalAccuracyScore').className = `text-2xl font-black mt-1 ${isAccuracyPass ? 'text-emerald-600' : 'text-rose-600'}`;
+            document.getElementById('evalAccuracyScore').className = `text-2xl font-black mt-1 ${accuracy >= 80 ? 'text-emerald-600' : 'text-amber-600'}`;
+            
+            document.getElementById('evalIndependenceScore').textContent = independenceLabel;
+            document.getElementById('evalIndependenceScore').className = `text-xl sm:text-2xl font-black mt-1 ${isIndependentEnough ? 'text-sky-600' : 'text-amber-600'}`;
+            document.getElementById('evalAudioUsedText').textContent = `Bantuan suara: ${totalAudioClicks}x`;
 
-            document.getElementById('evalIndependenceScore').textContent = isIndependentPass ? 'Mandiri' : 'Perlu Latihan';
-            document.getElementById('evalIndependenceScore').className = `text-2xl font-black mt-1 ${isIndependentPass ? 'text-sky-600' : 'text-amber-600'}`;
-            document.getElementById('evalAudioUsedText').textContent = `Bantuan suara: ${totalAudioHelp}x`;
-
-            document.getElementById('evalSpeedScore').textContent = isSpeedPass ? 'Lancar' : 'Masih Mengeja';
-            document.getElementById('evalSpeedScore').className = `text-2xl font-black mt-1 ${isSpeedPass ? 'text-indigo-600' : 'text-amber-600'}`;
+            document.getElementById('evalSpeedScore').textContent = speedLabel;
             document.getElementById('evalAvgTimeText').textContent = `Rata-rata ${avgSecondsPerItem} dtk/bacaan`;
 
             const checklistEl = document.getElementById('evalChecklist');
             checklistEl.innerHTML = `
-                <div class="flex items-center gap-2 ${isAccuracyPass ? 'text-emerald-700' : 'text-rose-700'}">
-                    <i class="fa-solid ${isAccuracyPass ? 'fa-circle-check text-emerald-500' : 'fa-circle-xmark text-rose-500'}"></i>
-                    <span>Pemahaman Bacaan: ${isAccuracyPass ? 'Tercapai (≥ 80% benar langsung)' : 'Belum tercapai (< 80% benar langsung)'}</span>
+                <div class="flex items-center gap-2 ${accuracy >= 80 ? 'text-emerald-700' : 'text-amber-700'}">
+                    <i class="fa-solid ${accuracy >= 80 ? 'fa-circle-check text-emerald-500' : 'fa-circle-exclamation text-amber-500'}"></i>
+                    <span>Pemahaman & Ketepatan Bacaan: ${accuracy >= 80 ? 'Tercapai (≥ 80%)' : 'Belum tercapai (Perlu ≥ 80%)'}</span>
                 </div>
-                <div class="flex items-center gap-2 ${isIndependentPass ? 'text-emerald-700' : 'text-amber-700'}">
-                    <i class="fa-solid ${isIndependentPass ? 'fa-circle-check text-emerald-500' : 'fa-triangle-exclamation text-amber-500'}"></i>
-                    <span>Kemandirian Membaca: ${isIndependentPass ? 'Sudah membaca mandiri tanpa bergantung audio' : 'Masih sering menekan tombol bantuan suara'}</span>
-                </div>
-                <div class="flex items-center gap-2 ${isSpeedPass ? 'text-emerald-700' : 'text-amber-700'}">
-                    <i class="fa-solid ${isSpeedPass ? 'fa-circle-check text-emerald-500' : 'fa-clock text-amber-500'}"></i>
-                    <span>Kelancaran Tempo: ${isSpeedPass ? 'Tempo membaca sudah lancar dan stabil' : 'Tempo membaca masih pelan, terus berlatih agar tidak mengeja'}</span>
+                <div class="flex items-center gap-2 ${isIndependentEnough ? 'text-emerald-700' : 'text-amber-700'}">
+                    <i class="fa-solid ${isIndependentEnough ? 'fa-circle-check text-emerald-500' : 'fa-circle-exclamation text-amber-500'}"></i>
+                    <span>Kemandirian Membaca Tanpa Audio: ${isIndependentEnough ? 'Sudah Mandiri' : 'Masih sering mendengarkan bantuan suara'}</span>
                 </div>
             `;
 
             const recBox = document.getElementById('evalRecommendationBox');
-            const remedialDetailBox = document.getElementById('evalRemedialDetailBox');
-            const btnProceed = document.getElementById('btnProceedNextLevel');
+            const btnNextLvl = document.getElementById('btnProceedNextLevel');
 
-            let remedialNotes = [];
-            if (!isAccuracyPass) {
-                remedialNotes.push(`<li><strong>Pemahaman Bacaan (${accuracy}%):</strong> Perlu diulang karena belum mencapai nilai minimal 80. Ajak siswa membaca perlahan sebelum memilih jawaban.</li>`);
-            }
-            if (!isIndependentPass) {
-                remedialNotes.push(`<li><strong>Kemandirian Membaca:</strong> Siswa masih menekan bantuan suara sebanyak ${totalAudioHelp} kali. Latih siswa membaca mandiri tanpa menekan tombol suara.</li>`);
-            }
-            if (!isSpeedPass) {
-                remedialNotes.push(`<li><strong>Kelancaran Tempo (${avgSecondsPerItem} dtk/bacaan):</strong> Tempo masih pelan karena mengeja. Latih membaca ulang kata-kata yang sudah dikenali agar lebih lancar.</li>`);
-            }
-            if (sessionStats.weakItems.length > 0) {
-                remedialNotes.push(`<li><strong>Bacaan/Kata yang Perlu Diulang:</strong> <em>"${sessionStats.weakItems.join(', ')}"</em>.</li>`);
-            }
-
-            if (remedialNotes.length > 0) {
-                remedialDetailBox.innerHTML = `
-                    <p class="font-black text-rose-800 flex items-center gap-1.5"><i class="fa-solid fa-list-check text-rose-600"></i> Bagian yang Harus Diulang & Diperbaiki:</p>
-                    <ul class="list-disc list-inside text-slate-700 font-medium space-y-1 text-xs sm:text-sm">${remedialNotes.join('')}</ul>
-                `;
-            } else {
-                remedialDetailBox.innerHTML = `
-                    <p class="font-black text-emerald-800 flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-500"></i> Analisis Sesi: Tidak ada bagian yang perlu diulang, seluruh bacaan dikuasai dengan sangat baik!</p>
-                `;
-            }
-
-            if (isLevelPassed) {
-                addStar(3);
+            if (passedCriteria) {
                 document.getElementById('evalIcon').textContent = '🏆';
-                document.getElementById('evalHeadline').textContent = 'Selamat! Kamu Siap Naik Tingkat!';
-                document.getElementById('completionMessage').textContent = 'Semua indikator kelancaran dan pemahaman pada level ini telah terpenuhi dengan baik.';
+                document.getElementById('evalHeadline').textContent = 'Selamat! Siap Naik Tingkat!';
+                document.getElementById('completionMessage').textContent = `Kamu sudah memenuhi seluruh indikator kelancaran pada ${levelNames[currentLevel]}.`;
                 
                 recBox.className = 'p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 font-bold text-sm';
-                recBox.innerHTML = '<i class="fa-solid fa-thumbs-up text-emerald-600 mr-1"></i> Rekomendasi Guru: Siswa sudah memenuhi syarat untuk melanjutkan ke tingkat berikutnya!';
-
+                recBox.innerHTML = `<i class="fa-solid fa-star text-amber-500 mr-1"></i> Rekomendasi: Kamu sudah siap melangkah ke <strong>${nextLevelNames[currentLevel]}</strong>!`;
+                
+                btnNextLvl.classList.remove('hidden');
                 if (currentLevel === 'sangat_sulit') {
-                    recBox.innerHTML = '<i class="fa-solid fa-crown text-purple-600 mr-1"></i> Luar Biasa! Siswa telah menuntaskan level tertinggi dan siap menjelajahi Pustaka Cerita!';
-                    btnProceed.innerHTML = 'Buka Pustaka Cerita <i class="fa-solid fa-book-open"></i>';
-                    btnProceed.onclick = openLibrary;
+                    btnNextLvl.innerHTML = 'Buka Pustaka Cerita <i class="fa-solid fa-book-open ml-1"></i>';
                 } else {
-                    btnProceed.innerHTML = 'Lanjut ke Level Berikutnya <i class="fa-solid fa-arrow-right"></i>';
-                    btnProceed.onclick = proceedToNextLevel;
+                    btnNextLvl.innerHTML = `Lanjut ke ${nextLevelNames[currentLevel]} <i class="fa-solid fa-arrow-right ml-1"></i>`;
                 }
-                btnProceed.classList.remove('hidden');
 
+                addStar(5);
                 if (typeof confetti === 'function') {
                     confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
                 }
-                speakSingleWord('Selamat! Kamu memenuhi syarat dan siap naik ke tingkat berikutnya!');
+                speakSingleWord('Selamat! Kamu siap naik ke tingkat berikutnya!');
             } else {
-                addStar(1);
                 document.getElementById('evalIcon').textContent = '💪';
                 document.getElementById('evalHeadline').textContent = 'Ayo Berlatih Sedikit Lagi!';
-                document.getElementById('completionMessage').textContent = 'Kamu sudah berusaha dengan baik, namun beberapa indikator belum terpenuhi untuk naik tingkat.';
+                document.getElementById('completionMessage').textContent = `Usahamu sudah bagus, namun mari kita perkuat lagi kelancaran pada ${levelNames[currentLevel]} sebelum naik tingkat.`;
                 
-                recBox.className = 'p-4 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-900 font-bold text-sm';
-                recBox.innerHTML = '<i class="fa-solid fa-rotate-right text-amber-600 mr-1"></i> Rekomendasi Guru: Ulangi level ini terlebih dahulu tanpa banyak menggunakan tombol suara hingga skor ketepatan mencapai minimal 80%.';
+                recBox.className = 'p-4 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-950 font-bold text-sm';
+                recBox.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-600 mr-1"></i> Saran Guru: Coba ulangi <strong>${levelNames[currentLevel]}</strong> dan usahakan membaca sendiri tanpa sering menekan tombol suara hingga nilai mencapai minimal <strong>80%</strong>.`;
+                
+                btnNextLvl.classList.add('hidden');
+                addStar(2);
+                speakSingleWord('Bagus! Ayo ulangi latihan ini agar semakin lancar membaca.');
+            }
 
-                btnProceed.classList.add('hidden');
-                speakSingleWord('Bagus! Ayo ulangi level ini sekali lagi agar makin lancar sebelum naik tingkat.');
+            const remedialDetailEl = document.getElementById('evalRemedialDetailBox');
+            if (sessionStats.weakItems.length > 0) {
+                remedialDetailEl.innerHTML = `
+                    <p class="font-black text-rose-700 text-xs uppercase"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Bagian Bacaan yang Perlu Diperbaiki:</p>
+                    <p class="text-xs text-slate-700 font-semibold">Siswa masih melakukan kesalahan pemahaman pada bacaan: <span class="text-rose-700 font-extrabold">${sessionStats.weakItems.join(', ')}</span>. Disarankan mengulang bacaan tersebut dengan cermat.</p>
+                `;
+            } else {
+                remedialDetailEl.innerHTML = `
+                    <p class="font-black text-emerald-700 text-xs uppercase"><i class="fa-solid fa-circle-check mr-1"></i> Analisis Ketepatan Soal:</p>
+                    <p class="text-xs text-slate-700 font-semibold">Semua pertanyaan pemahaman dijawab benar pada percobaan pertama! Pertahankan ketelitian membacamu.</p>
+                `;
             }
         }
 
@@ -3367,71 +3812,18 @@
             startLevel(currentLevel);
         }
 
-        function backToMenu() {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            hideAllScreens();
-            document.getElementById('levelSelectionScreen').classList.remove('hidden');
-        }
-
-        function addStar(amount) {
-            stars += amount;
-            localStorage.setItem('jagoMembacaStars', stars);
-            document.getElementById('starCount').textContent = stars;
-        }
-
-        function speakText(rateSpeed) {
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-
-            sessionStats.audioHelpClicks++;
-
-            const item = readingData[currentLevel][currentIndex];
-            let textToSpeak = item.text.replace(/\|/g, '');
-            if (item.title) {
-                textToSpeak = item.title + ". " + textToSpeak;
-            }
-
-            const utterance = new SpeechSynthesisUtterance(textToSpeak);
-            utterance.lang = 'id-ID';
-            utterance.rate = rateSpeed;
-            utterance.pitch = 1.05;
-
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function speakSingleWord(word) {
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-
-            const utterance = new SpeechSynthesisUtterance(word);
-            utterance.lang = 'id-ID';
-            utterance.rate = 0.85;
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function toggleGuideModal() {
-            const modal = document.getElementById('guideModal');
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
         // ==========================================
-        // LOGIKA KAMUS KBBI MINI & KUIS KAYA BAHASA
+        // LOGIKA KAMUS KBBI MINI ANAK SD
         // ==========================================
-        let kbbiQuizAnswered = false;
-        let activeKbbiCategory = 'semua';
+        let kbbiActiveCategory = 'semua';
 
         function toggleKbbiModal() {
             const modal = document.getElementById('kbbiModal');
             if (modal.classList.contains('hidden')) {
                 document.getElementById('kbbiSearchInput').value = '';
-                const totalEl = document.getElementById('kbbiTotalCount');
-                if (totalEl) totalEl.textContent = kbbiDictionary.length;
+                kbbiActiveCategory = 'semua';
+                const totalBadge = document.getElementById('kbbiTotalCount');
+                if (totalBadge) totalBadge.textContent = kbbiDictionary.length;
                 filterKbbiCategory('semua');
                 generateKbbiQuiz();
                 modal.classList.remove('hidden');
@@ -3443,7 +3835,7 @@
         }
 
         function filterKbbiCategory(cat) {
-            activeKbbiCategory = cat;
+            kbbiActiveCategory = cat;
             ['semua', 'kebangsaan', 'sains', 'budaya', 'literasi'].forEach(c => {
                 const btn = document.getElementById(`kbbi-cat-${c}`);
                 if (!btn) return;
@@ -3457,99 +3849,113 @@
         }
 
         function renderKbbiList() {
-            const query = (document.getElementById('kbbiSearchInput').value || '').trim().toLowerCase();
+            const query = document.getElementById('kbbiSearchInput').value.trim().toLowerCase();
             const container = document.getElementById('kbbiListContainer');
-            container.innerHTML = '';
-
-            const categoryLabels = {
-                kebangsaan: "🇮🇩 Kebangsaan",
-                sains: "🔬 Sains & Alam",
-                budaya: "🏛️ Budaya",
-                literasi: "📚 Literasi"
+            const categoryNames = {
+                kebangsaan: '🇮🇩 Kebangsaan',
+                sains: '🔬 Sains & Alam',
+                budaya: '🏛️ Budaya',
+                literasi: '📚 Karakter & Bahasa'
             };
 
-            const filtered = kbbiDictionary.filter(entry => {
-                const matchCat = activeKbbiCategory === 'semua' || entry.category === activeKbbiCategory;
-                const matchQuery = entry.clean.toLowerCase().includes(query) ||
-                    entry.meaning.toLowerCase().includes(query) ||
-                    entry.synonym.toLowerCase().includes(query);
-                return matchCat && matchQuery;
+            const filtered = kbbiDictionary.filter(item => {
+                const matchCat = kbbiActiveCategory === 'semua' || item.category === kbbiActiveCategory;
+                const matchText = item.clean.toLowerCase().includes(query) ||
+                                  item.meaning.toLowerCase().includes(query) ||
+                                  item.synonym.toLowerCase().includes(query);
+                return matchCat && matchText;
             });
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p class="text-center text-sm font-bold text-slate-500 py-6">Kata "${query}" belum ditemukan di kategori ini. Coba pilih "Semua Kata" atau cari kata lain seperti <em>nusantara</em> atau <em>musyawarah</em>.</p>`;
+                container.innerHTML = `<div class="text-center p-6 bg-slate-50 rounded-2xl text-slate-500 font-bold text-sm">Kata "${query}" belum ditemukan di kamus ini. Coba kata lain ya!</div>`;
                 return;
             }
 
-            filtered.forEach(entry => {
-                const syllableHtml = entry.word.split('|').map((syl, idx) =>
+            container.innerHTML = filtered.map(item => {
+                const coloredSyllables = item.word.split('|').map((syl, idx) => 
                     `<span class="${idx % 2 === 0 ? 'syllable-even' : 'syllable-odd'}">${syl}</span>`
                 ).join('');
+                const catLabel = categoryNames[item.category] || 'KBBI';
 
-                const card = document.createElement('div');
-                card.className = 'bg-slate-50 border-2 border-emerald-100 rounded-2xl p-4 flex flex-col gap-1.5';
-                card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xl sm:text-2xl font-black tracking-wide">${syllableHtml}</span>
-                            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">${entry.pos}</span>
-                            <span class="text-[11px] font-bold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">${categoryLabels[entry.category] || 'Nasional'}</span>
+                return `
+                    <div class="bg-emerald-50/50 border-2 border-emerald-200 rounded-2xl p-4 flex flex-col gap-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xl sm:text-2xl font-black tracking-wide">${coloredSyllables}</span>
+                                <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">${item.pos}</span>
+                                <span class="text-[11px] font-extrabold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">${catLabel}</span>
+                            </div>
+                            <button onclick="speakSingleWord('${item.clean}. ${item.meaning}')" class="btn-bounce bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-volume-high"></i> Dengar Arti
+                            </button>
                         </div>
-                        <button onclick="speakSingleWord('${entry.clean}. ${entry.meaning}')" class="btn-bounce bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-volume-high"></i> Dengar Arti
-                        </button>
+                        <p class="text-sm text-slate-800 font-bold">Arti: <span class="font-medium">${item.meaning}</span></p>
+                        <p class="text-xs text-slate-600 italic bg-white px-3 py-1.5 rounded-lg border border-emerald-100">Contoh: "${item.example}"</p>
+                        <p class="text-[11px] font-extrabold text-emerald-700">Persamaan kata (Sinonim): ${item.synonym}</p>
                     </div>
-                    <p class="text-sm font-bold text-slate-800"><strong>Arti KBBI:</strong> ${entry.meaning}</p>
-                    <p class="text-xs font-semibold text-slate-600"><strong>Contoh Kalimat:</strong> <em>"${entry.example}"</em></p>
-                    <p class="text-xs font-extrabold text-teal-700"><strong>Persamaan Kata (Sinonim):</strong> ${entry.synonym}</p>
                 `;
-                container.appendChild(card);
-            });
+            }).join('');
         }
 
         function generateKbbiQuiz() {
-            kbbiQuizAnswered = false;
-            const feedbackEl = document.getElementById('kbbiQuizFeedback');
-            const optionsEl = document.getElementById('kbbiQuizOptions');
-            feedbackEl.classList.add('hidden');
-            optionsEl.innerHTML = '';
-
             const shuffledDict = [...kbbiDictionary].sort(() => Math.random() - 0.5);
             const target = shuffledDict[0];
-            const distractors = shuffledDict.slice(1, 4).map(d => d.meaning);
-
-            document.getElementById('kbbiQuizQuestion').innerHTML = `Apa arti kata baku <span class="text-emerald-700 underline">"${target.clean}"</span> menurut KBBI?`;
-
-            const rawOptions = [target.meaning, ...distractors];
-            const shuffledQuiz = getShuffledQuizOptions(rawOptions, 0);
+            const distractors = shuffledDict.slice(1, 4).map(d => d.clean);
+            const allOptions = [target.clean, ...distractors];
+            const shuffledOpts = getShuffledQuizOptions(allOptions, 0);
             const letters = ['A', 'B', 'C', 'D'];
 
-            shuffledQuiz.options.forEach((optText, idx) => {
+            document.getElementById('kbbiQuizQuestion').textContent = `Manakah kata baku KBBI yang memiliki arti: "${target.meaning}"?`;
+            const optionsEl = document.getElementById('kbbiQuizOptions');
+            const feedbackEl = document.getElementById('kbbiQuizFeedback');
+            optionsEl.innerHTML = '';
+            feedbackEl.classList.add('hidden');
+
+            shuffledOpts.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = 'btn-bounce text-left p-3 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-100 font-bold text-slate-800 text-xs sm:text-sm flex items-start gap-2';
-                btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">${letters[idx]}</span> <span>${optText}</span>`;
+                btn.className = 'btn-bounce text-left p-2.5 rounded-xl border-2 border-amber-300 bg-white hover:bg-amber-100 font-extrabold text-slate-800 text-xs sm:text-sm flex items-center gap-2';
+                btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center font-black text-xs shrink-0">${letters[idx]}</span> <span>${opt}</span>`;
 
                 btn.onclick = () => {
                     feedbackEl.classList.remove('hidden');
-                    if (idx === shuffledQuiz.answer) {
-                        btn.className = 'text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-extrabold text-emerald-950 text-xs sm:text-sm flex items-start gap-2';
+                    if (idx === shuffledOpts.answer) {
+                        btn.className = 'text-left p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 font-black text-emerald-900 text-xs sm:text-sm flex items-center gap-2';
                         feedbackEl.className = 'mt-2 text-xs sm:text-sm font-extrabold text-emerald-700';
-                        feedbackEl.textContent = `🎉 Tepat sekali! "${target.clean}" artinya ${target.meaning.toLowerCase()}`;
-                        if (!kbbiQuizAnswered) {
-                            addStar(1);
-                            kbbiQuizAnswered = true;
-                        }
+                        feedbackEl.textContent = `🎉 Tepat sekali! Kata bakunya adalah "${target.clean}".`;
+                        addStar(1);
                         optionsEl.querySelectorAll('button').forEach(b => b.disabled = true);
-                        speakSingleWord(`Benar! ${target.clean} artinya ${target.meaning}`);
+                        speakSingleWord('Tepat sekali! ' + target.clean);
                     } else {
-                        btn.className = 'text-left p-3 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-xs sm:text-sm flex items-start gap-2 opacity-70';
+                        btn.className = 'text-left p-2.5 rounded-xl border-2 border-rose-400 bg-rose-100 font-bold text-rose-800 text-xs sm:text-sm flex items-center gap-2 opacity-70';
                         btn.disabled = true;
                         feedbackEl.className = 'mt-2 text-xs sm:text-sm font-extrabold text-rose-600';
-                        feedbackEl.textContent = '🤔 Belum tepat, coba cari kata tersebut pada daftar KBBI di bawah ya!';
+                        feedbackEl.textContent = '🤔 Belum tepat, coba cari artinya di daftar kamus di bawah ya!';
                     }
                 };
                 optionsEl.appendChild(btn);
             });
+        }
+
+        function toggleGuideModal() {
+            const modal = document.getElementById('guideModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function toggleDeviceTipModal() {
+            const modal = document.getElementById('deviceTipModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
     </script>
 </body>
